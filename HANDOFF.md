@@ -11,4 +11,6 @@ Made for Mat's brother, who wanted the way Idle Obelisk Miner plays with a dark 
 
 How it maps: ore to ingots (bars), Temper (upgrades), rites (bombs), familiars and masks (drones and suits), caskets and reliquaries (chests), beggar's bowl (freebie pack), Forge (workshop), burial and embers and heirlooms (prestige, points, artifacts).
 
-Not built: skill tree, challenges, contracts, cards, pets, veins and statues, stargazing, archaeology, fishing, later worlds.
+Skill tree: all in `skills` in tune.js (place, cost, what opens it, text); effects are the `sk(s, 'key')` calls in core.js; icons are `sk_` in pixart.py, one per skill, in tune.js order. Changing a `text` number means changing core.js too. Pacing over 15 simulated players: unchanged up to obelisk 5, then obelisk 7 at about 140 minutes instead of 180. All 25 skills cost 173 sigils; the simulated player had 12 after 10 hours and 21 after 30.
+
+Not built: challenges, contracts, cards, pets, veins and statues, stargazing, archaeology, fishing, later worlds.

@@ -79,7 +79,7 @@ def mini():
     for y in(13,18,23,28):
         for x,w in((8,2),(11,2),(17,2)):a[y:y+3,x:x+w]=np.r_[hx('f29b3c')[0],1];a[y+1,x]=np.r_[hx('fff2b0')[0],1]
     for x,y,w in((1,33,8),(9,34,9),(17,33,8)):a[y:y+5,x:x+w]=np.r_[ROCK[2],1];a[y:y+1,x+1:x+w-1]=np.r_[ROCK[4],1];a[y+4,x:x+w]=np.r_[ROCK[1],1]
-    q,m=outline(pad(a)[...,:3],pad(a)[...,3]>.5);im(rgba(q,m)).save(A+'ob.png')
+    q,m=outline(pad(a)[...,:3],pad(a)[...,3]>.5);im(rgba(q,m)).save(A+'ob.png');return rgba(q,m)[:,1:27]
 mini()
 # ---- icons
 O=[rockf(k,c) for c,k in T['o']];I=[]
@@ -104,7 +104,22 @@ def art(rows,pal):
 BR={'a':'40270f','b':'6b4418','c':'9c6a22','d':'cf9c35','e':'fbd06a','k':'0e080c','r':'b93a26','w':'fff2b0'}
 bell_=["..........edd...........",".........e...c..........",".........d...b..........",".........edcbb..........","........eddccbb.........",".......eddcccbbb........","......eddccccbbba.......","......eddccccbbba.......",".....eeddccccbbbaa......",".....eddcccccbbbaa......",".....eddcckccbbbaa......",".....eddcckkcbbbaa......","....eeddccckcbbbbaa.....","....eddccckkcbbbbaa.....","....eddccckccbbbbaa.....","...eeddcckkccbbbbbaa....","...eddccckcccbbbbbaa....","..eeddcccccccbbbbbbaa...",".wweeeddddddddcccccbbb..","eeeeedddddddccccccbbbba.",".aaaaaaaaaaaaaaaaaaaaa..",".........kccbk..........","..........dcb...........","..........cbb..........."]
 bowl_=["......ee....dd..........","....eeddc.eeddc..rr.....","...edddcceddddccrwrr....","..eeedcceeedccccrrrrd...",".cddeeddcdddeecceeddcc..","aabbccddddddccccccbbbaaa","bccccccccccccccccbbbbbba","bcdccccccccccccccbbbbbba",".bcdcccccccccccccbbbbba.",".bccdccccccccccccbbbbba.","..bccdcccccccccbbbbbba..","...bcccccccccccbbbbba...","....bbccccccccbbbbba....","......bbbbbbbbbbaa......","........abbbbbba........",".......abbbbbbbba......."]
-n='nail coin shackle candle tooth idol pot chain plenty memory echo jar casket reliq bowl ruby'.split();ic=[glass(x,(.95,.10,.08)) if x=='ruby' else glass(x,(.55,.9,.7)) if x=='jar' else sprite(x,30)[0] for x in n]+[glass('vial',c) for c in T['d']];ic[10],ic[14],ic[12],ic[13],ic[9]=art(bell_,BR),art(bowl_,BR),chest(hx('2a1510 4a2618 6b3a20 93562c'),hx('2a2c3d 5b647a 8490a3 b7c2c9'),0),chest(hx('40270f 6b4418 9c6a22 cf9c35'),hx('6b4418 cf9c35 fbd06a fff2b0'),1),tome();sheet(ic,'small',32,32,20)
+n='nail coin shackle candle tooth idol pot chain plenty memory echo jar casket reliq bowl ruby'.split();ic=[glass(x,(.95,.10,.08)) if x=='ruby' else glass(x,(.55,.9,.7)) if x=='jar' else sprite(x,30)[0] for x in n]+[glass('vial',c) for c in T['d']];ic[10],ic[14],ic[12],ic[13],ic[9]=art(bell_,BR),art(bowl_,BR),chest(hx('2a1510 4a2618 6b3a20 93562c'),hx('2a2c3d 5b647a 8490a3 b7c2c9'),0),chest(hx('40270f 6b4418 9c6a22 cf9c35'),hx('6b4418 cf9c35 fbd06a fff2b0'),1),tome();SG={'k':'0e080c','a':'163048','b':'2c5c86','c':'4c9ad0','d':'7ad0ff','e':'e8faff'}
+sig=["......dddddd......","....ddccccccdd....","...dccbbbbbbccd...","..dcbbbbeebbbbca..",".dcbbbbbeebbbbbca.",".dcbbbbebbebbbbca.","dcbbbbbebbebbbbbca","dcbbbbebbbbebbbbca","dcbbbbebeebebbbbca","dcbbbebbeebbebbbca","dcbbbebbbbbbebbbca",".dcbeeeeeeeeeebca.",".dcbbbbbbbbbbbbca.","..dcbbbbbbbbbbca..","...caabbbbbbaac...","....ccaaaaaacc....","......cccccc......"]
+shd=["......d.......",".....dce......","....dcbde.....","....dcbbd.....","...dcbebbd....","...dcbeebca...","..dcbbebbca...","..dcbbebbbca..","...dcbbbca....","....dcbca.....",".....cca......","......a......."]
+ic+=[art(sig,SG),art(shd,SG)];sheet(ic,'small',32,32,22)
+# skills: one picture each, in the order of tune.js
+def big(a,k=1.):return a
+stone_=["......bbbbbb......","....bbccccccbb....","...bcccccccccca...","..bcccccccccccca..","..bccccckkccccca..","..bccccckkccccca..","..bccckkkkkkccca..","..bccckkkkkkccca..","..bccccckkccccca..","..bccccckkccccca..","..bccccckkccccca..","..bcccccccccccca..","..bcccccccccccca..","..bccccccccccaca..","..bcccccccccccaa..",".ggbccccccccccagg.","gGGggGggGGggGggGGg",".gGGGgGGGGgGGGgGg."]
+O_=lambda i:rockf(T['o'][i][1],T['o'][i][0]);D_=dict(zip(n,ic));rt=lambda c,k=1:rockf(k,c);iv=lambda c:next(iter([glass('vial',c)]))
+def ing(c):
+    C_,N_,A_=small('ingot',28);C_,N_,A_=pad(C_),pad(N_),np.pad(A_,1);m=A_>.45;s,_=shade(N_);i=tidy(np.clip(np.floor(s*5.6-.5),0,4).astype(int),m);q,m=outline(ramp(c)[i],m);return rgba(q,m)
+def face(e,R):
+    a=np.zeros((13,15,4));stamp(a,SK,1,1,skpal(R,hx(e)[0]));return np.kron(a,np.ones((2,2,1)))
+def fm(k):a=F[k*4+1][3:33,3:35];return a
+pk,_=sprite('pk',46,8,gain=2.9);ys,xs=np.where(pk[...,3]>.5);pk=pk[ys.min():ys.min()+32,max(0,xs.min()-1):][:, :32]
+sk_=dict(wake=pk,vein=rt([1,.18,.12]),heat=ing([1,.42,.10]),blast=D_['pot'],deep=D_['tooth'],haste=D_['coin'],store=D_['jar'],arm=D_['nail'],kind=D_['bowl'],auto=D_['chain'],hoard=D_['reliq'],full=D_['candle'],blood=D_['ruby'],ruinous=face('de4a2c',BONE),crowd=O_(0),flock=fm(0),loose=D_['casket'],gilt=rockf(0,[1,.70,.16]),awake=fm(2),ruin=D_['idol'],hallow=rt([.55,.9,1]),mouth=fm(3),rot=mini()[:33],shallow=art(stone_,{'a':'3f4559','b':'b7c2c9','c':'8490a3','k':'2a2c3d','g':'30483a','G':'4c6f52'}),twin=D_['echo'])
+ks=json.loads(subprocess.check_output(['node','-e','console.log(JSON.stringify(Object.keys(require("./tune.js").skills.tree)))']));cn=lambda a:np.pad(a,((0,max(0,(32-a.shape[0])//2)),(0,0),(0,0)));sheet([cn(sk_[k]) for k in ks],'skill',32,32,len(ks))
 # ---- floors, 220 x 470. the top 60 rows are wall
 H,W=470,220
 def bones(a,k,x0,x1,y0,y1):

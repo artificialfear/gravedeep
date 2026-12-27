@@ -6,17 +6,17 @@ function manage(s, w, r) {
   for (let i = 0; i < C.N; i++) { const c = C.temperCost(s, 'edge'); if (i >= c.i - 3) C.smelt(s, i, 1e9, r); if (i < c.i - 1) C.sell(s, i, 1e12); }
   for (let g = 0; g < 80; g++) { let did = C.temper(s, 'edge'); for (const k of K(T.temper)) if (k !== 'edge') { const c = C.temperCost(s, k), e = C.temperCost(s, 'edge'); if (c.i !== e.i || s.bar[c.i] > c.bars * 3) did = C.temper(s, k) || did; } if (!did) break; }
   if (s.slots) { if (s.coin > C.dustPrice(s) * 20) C.grind(s, Math.floor(s.coin * .3 / C.dustPrice(s))); for (const k of K(s.fam)) C.famUp(s, k); for (const m of ['pyre', 'miser', 'plague']) if (!s.masks[m]) C.mask(s, ['pyre', 'miser', 'plague'].indexOf(m), m); }
-  for (const k of K(T.rites)) C.learn(s, k); for (const k of K(T.forge)) C.forge(s, k); for (const t of [0, 1]) while (C.unearth(s, t, r)); for (let g = 0; g < 50; g++) if (!C.HID.map(h => C.heir(s, h)).some(Boolean)) break;
+  for (const k of K(C.SK)) C.carve(s, k); if (s.ob >= 4 && s.rubies > 400) C.buySigil(s); for (const k of K(T.rites)) C.learn(s, k); for (const k of K(T.forge)) C.forge(s, k); for (const t of [0, 1]) while (C.unearth(s, t, r)); for (let g = 0; g < 50; g++) if (!C.HID.map(h => C.heir(s, h)).some(Boolean)) break;
 }
 function play(hours, hold, seed, cb) {
   const s = C.fresh(), w = C.live(), r = rng(seed), log = []; let t = 0, m = 0, stuck = 0, since = 0; const D = .1, note = (...a) => log.push([(t / 60).toFixed(1), ...a]);
   while (t < hours * 3600) {
     t += D; m += D; since += D; let hand = null; if (w.fight) hand = { x: 0, y: 0 }; else if ((t % 60) / 60 < hold) { const L = w.rocks.filter(o => o.hp > 0); if (L.length) { let b = L[0], v = 0; for (const a of L) { const n = L.filter(o => Math.hypot(o.x - a.x, o.y - a.y) < C.reach(s) + .1).length; if (n > v) { v = n; b = a; } } hand = b; } }
-    for (const e of C.step(s, w, D, hand, r)) { if (e.t === 'open') { note('depth', e.d); stuck = 0; } if (e.t === 'obdown') note('OBELISK', e.n, 'lv' + s.lv); if (e.t === 'level' && [5, 10, 20, 30, 40].includes(e.lv)) note('level', e.lv); }
+    for (const e of C.step(s, w, D, hand, r)) { if (e.t === 'open') { note('depth', e.d); stuck = 0; } if (e.t === 'obdown') note('OBELISK', e.n, 'lv' + s.lv); if (e.t === 'obdown') note('skills', K(s.tree).length, 'sigils', s.sigils); if (e.t === 'level' && [5, 10, 20, 30, 40].includes(e.lv)) note('level', e.lv); }
     if (hold && (t % 60) / 60 < hold) for (const k of ['plenty', 'pot', 'chain']) if (s.rites[k].n > 1 && w.rocks.filter(o => o.hp > 0).length > 6 && !w.chain.length) { C.perform(s, w, k, []); break; }
     if (m > 4) { m = 0; manage(s, w, r); if (!s.obWait && !w.fight && C.pickDmg(s) * C.obX(s) > C.obArm(s) * 1.25) C.fight(s, w); stuck += 4; if (C.canBury(s) && !w.fight && (stuck > 900 || s.lv >= C.cap(s) && stuck > 240)) { note('BURIED lv' + s.lv, 'depth' + s.open, '+' + C.bury(s, w)); stuck = 0; since = 0; } }
   }
   return { s, log };
 }
 module.exports = { play, rng };
-if (require.main === module) { const { s, log } = play(+process.argv[2] || 6, +process.argv[3] || .5, 3); console.log(log.map(a => a.join(' ')).join(' | ')); console.log({ ob: s.ob, buried: s.buried, best: s.best, relics: s.relics, heir: s.heir, fam: s.fam, forge: s.forge, rubies: s.rubies, embers: s.embers }); }
+if (require.main === module) { const { s, log } = play(+process.argv[2] || 6, +process.argv[3] || .5, 3); console.log(log.map(a => a.join(' ')).join(' | ')); console.log({ ob: s.ob, buried: s.buried, best: s.best, relics: s.relics, heir: s.heir, fam: s.fam, forge: s.forge, rubies: s.rubies, sigils: s.sigils, skills: K(s.tree).length + '/' + K(C.SK).length, embers: s.embers }); }
