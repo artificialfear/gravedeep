@@ -1,5 +1,8 @@
 # What changed
 
+## Clearer floor, December 27, 2026
+- The pickaxe is gone from the screen. A clearer ring shows where you're mining and brightens on each hit
+
 ## Skill tree, December 27, 2026
 - New Skills tab with 25 permanent skills, open after obelisk 4. Burial never takes them
 - Every obelisk now gives sigils to spend. Obelisks already beaten are paid for

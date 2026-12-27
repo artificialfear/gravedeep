@@ -27,7 +27,6 @@ def wr(f,a):open(B+f,'wb').write(np.array([a.shape[1],a.shape[0],a.shape[2]],'<i
 wr('pk.c',c2);wr('pk.n',n2);PK=[];tips=[];S=124
 for k in range(8):
     a=np.degrees(.22+(-.85-.22)*k/7);q,_=sprite('pk',S,a,gain=2.9);PK.append(q);t=np.radians(a);u=360/.92*S/z;tx,ty=-.81*u,.57*u;tips.append([round(S/2+1+tx*np.cos(t)-ty*np.sin(t)),round(S/2+1-(tx*np.sin(t)+ty*np.cos(t)))])
-sheet(PK,'pick',S+2,S+2,8)
 # ---- obelisks: drawn by hand. five kinds, 120 x 150, marks on a second sheet so they can pulse
 KIND=[('0e0a14 1c1626 322a40 4c4360 6f6688 9a93b0','f29b3c fff2b0'),('16080c 2c1016 4a1a20 702a2c 9a4438 c87a5a','ff5a3a ffd0a0'),('08120f 122620 1f4034 34604a 578a64 8cba86','a8ff6a f0ffc0'),('0a0c1e 161a3a 262c5c 3c4688 5e6cb4 94a4dc','7ad0ff e8faff'),('1c1206 38240c 5c3e14 8a6420 bc922e ecc85a','c8321e ffd27a')]
 def poly(a,P,c):
@@ -193,7 +192,6 @@ q=k&~sk;t4[...,:3][q]=np.clip(t4[...,:3][q]*1.5+[.22,.12,.03],0,1);im(t4[...,:3]
 t_=im(t4[...,:3]);s=t_.crop((26,136,154,264))
 for z in(180,192,512):s.resize((z,z),0).save(A+f'icon-{z}.png',optimize=True)
 t_.crop((0,60,180,300)).resize((540,720),0).save(A+'thumb.png',optimize=True)
-json.dump({'tips':tips,'size':S+2},open('/tmp/tips.json','w'));print(tips)
 for i,n in enumerate(os.listdir(A)):
     if n.endswith('.webp') or n=='thumb.jpg':os.remove(A+n)
 print(sum(os.path.getsize(A+f) for f in os.listdir(A))//1024,'KB')
