@@ -81,6 +81,8 @@
     const m = mixOf(s.depth); w.rocks = []; w.plenty = 1; w.mem = 1; w.gild = sk(s, 'hallow') && rnd() < .01 ? 2 : rnd() < gildC(s) ? 1 : 0;
     for (let q = 0; q < nodes(s); q++) { let x, y, tries = 0; do { x = -.70 + rnd() * 1.38; y = -YH + rnd() * 2 * YH; } while (tries++ < 40 && w.rocks.some(r => Math.hypot(r.x - x, r.y - y) < .33)); const i = rnd() < m.chance ? m.i : m.i - 1, h = rockHp(i); w.rocks.push({ id: ++w.id, x, y, i, hp: h, max: h, flip: rnd() < .5 ? -1 : 1, rich: rnd() < tp(s, 'seam') ? 3 : 1, born: 0 }); }
   }
+  // the ores a floor holds, the more common first
+  const oresAt = d => { const m = mixOf(d); return m.chance >= 1 ? [m.i] : m.chance >= .5 ? [m.i, m.i - 1] : [m.i - 1, m.i]; };
   // the floor to go back to when the next pick upgrade needs ore this floor no longer has, or 0
   const backTo = s => { const c = temperCost(s, 'edge'), m = mixOf(s.depth); return s.temper.edge < T.temper.edge.max && c.i < (m.chance < 1 ? m.i - 1 : m.i) && s.bar[c.i] + Math.floor(s.ore[c.i] / smeltCost(c.i, s)) < c.bars ? c.i * 3 + 3 : 0; };
   function go(s, w, d) { if (d < 1 || d > s.open) return false; s.depth = d; s.clears = d < s.open ? clearsFor(d, s) : s.clears; w.rocks = []; w.next = .2; w.chain = []; return true; }
@@ -162,6 +164,6 @@
   const UU = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc'];
   function fmt(x) { if (x < 1000) return x < 10 && x % 1 > .05 && x % 1 < .95 ? x.toFixed(1) : String(Math.floor(x + 1e-6)); let e = Math.floor(Math.log10(x) / 3 + 1e-9), m = x / Math.pow(10, e * 3); if (m >= 999.5) { m /= 1000; e++; } return e < UU.length ? (m < 10 ? m.toFixed(2) : m < 100 ? m.toFixed(1) : m.toFixed(0)) + UU[e] : x.toExponential(2).replace('e+', 'e'); }
 
-  root.Core = { SK, sk, carve, skillOpen, buySigil, shard, sigilsFor, strike, riteCap, bowlBank, heirMax, forgeMax, awayMax, slotNext, slotOk, floorX, T, N, HL, HID, tierOf, fresh, live, step, fight, bury, away, go, backTo, spawn, perform, temper, temperCost, shown, smelt, sell, smeltCost, price, grind, dustPrice, famCost, famUp, famSlot, mask, forge, forgeCost, learn, unearth, heir, heirNew, heirUp, tierOwned, openReli, openCask, drink, bowl, bowlWait, load, pack, unpack, fmt, need, cap, clearsFor, region, mixOf, canBury, embersNow, obHpOf, fightDmg, obArm, obX, pickDmg, rate, critC, critX, reach, riteDmg, famDmg, famRate, rockHp, caskNeed, reliNeed, gildC, hr, rl, YH };
+  root.Core = { SK, sk, carve, skillOpen, buySigil, shard, sigilsFor, strike, riteCap, bowlBank, heirMax, forgeMax, awayMax, slotNext, slotOk, floorX, T, N, HL, HID, tierOf, fresh, live, step, fight, bury, away, go, backTo, oresAt, spawn, perform, temper, temperCost, shown, smelt, sell, smeltCost, price, grind, dustPrice, famCost, famUp, famSlot, mask, forge, forgeCost, learn, unearth, heir, heirNew, heirUp, tierOwned, openReli, openCask, drink, bowl, bowlWait, load, pack, unpack, fmt, need, cap, clearsFor, region, mixOf, canBury, embersNow, obHpOf, fightDmg, obArm, obX, pickDmg, rate, critC, critX, reach, riteDmg, famDmg, famRate, rockHp, caskNeed, reliNeed, gildC, hr, rl, YH };
   if (typeof module !== 'undefined') module.exports = root.Core;
 })(typeof window !== 'undefined' ? window : globalThis);

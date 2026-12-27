@@ -1,5 +1,9 @@
 # What changed
 
+## Ore icons and sell all, December 27, 2026
+- The depth sign shows which ores are on this floor, the more common one first
+- Sell all ore, in Smelt. It asks for a second tap, and never touches ingots
+
 ## Auto button, December 27, 2026
 - New Auto button under the floor arrows. On: you go down as soon as a floor opens. Off: you stay and farm
 - Going back up turns it off by itself. Turning it on takes you to the deepest open floor
