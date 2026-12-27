@@ -68,7 +68,7 @@
   // ---- the floor
   function spawn(s, w, rnd) {
     const m = mixOf(s.depth); w.rocks = []; w.plenty = 1; w.mem = 1; w.gild = rnd() < gildC(s) ? 1 : 0;
-    for (let q = 0; q < T.depth.nodes; q++) { let x, y, tries = 0; do { x = -.80 + rnd() * 1.60; y = -YH + rnd() * 2 * YH; } while (tries++ < 40 && w.rocks.some(r => Math.hypot(r.x - x, r.y - y) < .34)); const i = rnd() < m.chance ? m.i : m.i - 1, h = rockHp(i); w.rocks.push({ id: ++w.id, x, y, i, hp: h, max: h, flip: rnd() < .5 ? -1 : 1, rich: rnd() < tp(s, 'seam') ? 3 : 1, born: 0 }); }
+    for (let q = 0; q < T.depth.nodes; q++) { let x, y, tries = 0; do { x = -.70 + rnd() * 1.38; y = -YH + rnd() * 2 * YH; } while (tries++ < 40 && w.rocks.some(r => Math.hypot(r.x - x, r.y - y) < .33)); const i = rnd() < m.chance ? m.i : m.i - 1, h = rockHp(i); w.rocks.push({ id: ++w.id, x, y, i, hp: h, max: h, flip: rnd() < .5 ? -1 : 1, rich: rnd() < tp(s, 'seam') ? 3 : 1, born: 0 }); }
   }
   function go(s, w, d) { if (d < 1 || d > s.open) return false; s.depth = d; s.clears = d < s.open ? clearsFor(d) : s.clears; w.rocks = []; w.next = .2; w.chain = []; return true; }
   function gainXp(s, x, out) { if (s.lv >= cap(s)) { s.xp = 0; return; } s.xp += x; while (s.xp >= need(s.lv) && s.lv < cap(s)) { s.xp -= need(s.lv); s.lv++; const a = keys(T.temper).find(k => T.temper[k].lv === s.lv && s.lv > 1); out.push({ t: 'level', lv: s.lv, temper: a, fam: s.lv === T.familiar.slots[0].lv && !s.slots }); s.bestLv = Math.max(s.bestLv, s.lv); } if (s.lv >= cap(s)) s.xp = 0; }
