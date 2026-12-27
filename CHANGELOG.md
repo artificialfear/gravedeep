@@ -1,5 +1,11 @@
 # What changed
 
+## Obelisk fix, December 27, 2026
+- An obelisk heals completely if time runs out before it falls
+- The fight screen shows about how much damage you'd do in 30 seconds, green when it's enough. The obelisk button turns red when you can win
+- Later obelisks have a little less health, since each now has to fall in one go
+- A one-time hint sends you back up when your next pick upgrade needs ore from an earlier floor
+
 ## Clearer floor, December 27, 2026
 - The pickaxe is gone from the screen. A clearer ring shows where you're mining and brightens on each hit
 

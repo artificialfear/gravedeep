@@ -15,7 +15,7 @@ const TUNE = {
   gild: { chance: .02, x: 5 },
   bury: { level: 20, base: 14, grow: 1.09 },
   away: { hours: 12, rate: .5, min: 60 },
-  obelisk: { hp: 3000, hpGrow: 4.2, armour: 10, armourGrow: 2.2, secs: 30, wait: n => Math.min(900, 120 + 90 * n), rubies: n => 60 + 20 * n },
+  obelisk: { hp: 3000, hpGrow: 3.8, armour: 10, armourGrow: 2.2, secs: 30, wait: n => Math.min(900, 120 + 90 * n), rubies: n => 60 + 20 * n },
   // bought with coin and ingots, lost when you are buried. lv = your level when it opens
   temper: {
     edge: { name: 'Whet the pick', lv: 1, max: 160, text: 'More damage with every swing.' },
