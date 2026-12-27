@@ -156,19 +156,19 @@ for y,x in sorted(L):
 wall(a,R1*.7,14,.7);a[:54]=R1[0]
 for y in range(-4,50,9):
     for x in range(-6+(y//9%2)*6,W,12):stamp(a,SK,x,y,skpal(BONE*[.62,.56,.54],OUT))
-im(a).save(A+'floor1.png',optimize=True)
+im(a).save(A+'floor2.png',optimize=True)
 R2=hx('12070c 24101a 361622 4a202a 612e32 7c4440');id_,D=cells(H,W,40,.95);e=D[...,1]-D[...,0];a,_,_=stones(H,W,13,R2,.9,1.,.8);a=np.where((rng.random((H,W))<.5)[...,None],a,a);n=vn(H,W,26,4);wdt=1.0+3.2*np.clip(n-.35,0,1);lv=np.full((H,W),-1);lv[e<wdt+1.6]=0;lv[e<wdt]=1;lv[e<wdt*.62]=2;lv[e<wdt*.28]=3;gl=(e<wdt+5)&(lv<0);by,bx=np.mgrid[0:H,0:W];a[gl&((bx+by)%2==0)]=hx('6e2320')[0];LV=hx('5e161a b93a26 f29b3c fbd06a')
 for q in range(4):a[lv==q]=LV[q]
 wall(a,hx('0c060a 1c0c14 2c141c 3e1e24 54302e 6c4238'),17,.8);LVm=lv.copy();LVm[:74]=-1
 for x in(38,96,170):
     for y in range(30,62):w=2 if y<52 else 3;a[y,x-w//2:x+w-w//2]=LV[2];a[y,x]=LV[3]
-bones(a,8,20,200,90,440);im(a).save(A+'floor2.png',optimize=True);g=np.zeros((H,W,4));m=(LVm>=1)&(np.abs(a-LV[np.clip(LVm,0,3)]).sum(-1)<.01);g[m]=np.r_[hx('fff2b0')[0],1];im(g).save(A+'lava.png',optimize=True)
+bones(a,8,20,200,90,440);im(a).save(A+'floor10.png',optimize=True);g=np.zeros((H,W,4));m=(LVm>=1)&(np.abs(a-LV[np.clip(LVm,0,3)]).sum(-1)<.01);g[m]=np.r_[hx('fff2b0')[0],1];im(g).save(A+'glow10.png',optimize=True)
 # ---- title, 180 x 390
 H,W=390,180;y,x=np.mgrid[0:H,0:W];bay=np.array([[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]])/16.;D=np.tile(bay,(H//4+1,W//4+1))[:H,:W];SKY=hx('0a060c 180a14 2c0e1a 4a1420 701c22 9a2e26 c4522c');n=vn(H,W,44,4);v=np.exp(-(((x-90)/92)**2+((y-190)/150)**2))*6.2*(.45+.95*n);i=np.clip(np.floor(v+D*.9),0,6).astype(int);t=SKY[i]
 mx,my,mr=128,92,17;d=np.hypot(x-mx,y-my);t[d<mr]=hx('d9bb93')[0];t[(d<mr)&(np.hypot(x-mx-4,y-my-4)>mr-2)]=hx('f3e3bd')[0];
 for cx,cy,r in((122,88,3),(133,97,4),(126,101,2)):t[(np.hypot(x-cx,y-cy)<r)]=hx('b89272')[0]
 cl=vn(H,W,60,3);b=(cl-.012*abs(y-104)>.50);t[b]=SKY[1]
-hz=262;fl=np.asarray(Image.open(A+'floor2.png').convert('RGB')).astype('f4')/255
+hz=262;fl=np.asarray(Image.open(A+'floor10.png').convert('RGB')).astype('f4')/255
 for yy in range(hz,H):
     s=.42+.95*(yy-hz)/(H-hz);u=((np.arange(W)-90)/s+110).astype(int)%220;q=90+int((yy-hz)/s*1.05)%370;t[yy]=fl[max(q,80),u]*(.55+.35*np.clip((yy-hz)/50,0,1))
 r=np.random.default_rng(3)

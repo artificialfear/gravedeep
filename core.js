@@ -126,7 +126,7 @@
     if (M.includes('plague')) { w.plagueT += dt; if (w.plagueT >= 40) { w.plagueT = 0; const L = keys(T.rites).filter(k => s.rites[k].own); perform(s, w, L[Math.floor(rnd() * L.length)], out, true); } }
     if (w.rocks.every(r => r.hp <= 0)) {
       w.next = T.depth.next; w.chain = w.chain.slice(); out.push({ t: 'clear' });
-      if (s.depth === s.open) { s.clears++; if (s.clears >= clearsFor(s.depth, s) && s.open < T.depth.max) { s.open++; s.best = Math.max(s.best, s.open); out.push({ t: 'open', d: s.open }); s.clears = 0; if (s.auto) s.depth = s.open; else s.clears = 0; } }
+      if (s.depth === s.open) { s.clears++; if (s.clears >= clearsFor(s.depth, s) && s.open < T.depth.max) { s.open++; const first = s.open > s.best; s.best = Math.max(s.best, s.open); out.push({ t: 'open', d: s.open, first }); s.clears = 0; if (s.auto) s.depth = s.open; else s.clears = 0; } }
     }
     return out;
   }

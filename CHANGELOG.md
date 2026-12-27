@@ -1,5 +1,9 @@
 # What changed
 
+## A floor for every ore, December 27, 2026
+- Each of the 12 ores has its own background, which arrives with the ore every three floors
+- A message and a flash of color mark each new ore the first time it's found
+
 ## Ore icons and sell all, December 27, 2026
 - The depth sign shows which ores are on this floor, the more common one first
 - Sell all ore, in Smelt. It asks for a second tap, and never touches ingots
