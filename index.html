@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gravedeep</title>
+<meta name="description" content="Break the ore. Feed the forge. Bring down the obelisk.">
+<meta name="theme-color" content="#050302">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Gravedeep">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="art/icon-192.png"><link rel="apple-touch-icon" href="art/icon-180.png">
+<link rel="stylesheet" href="style.css?v=07f9bd1a93">
+</head>
+<body>
+<main id="stage">
+  <canvas id="gl"></canvas><canvas id="fx"></canvas>
+  <button id="wall" aria-label="The floor. Hold to mine."></button>
+  <header id="hud">
+    <div class="row"><div class="lvl"><b id="lv">Level 1</b><div id="xp"><i></i></div></div><div class="purse"><span><b id="coin">0</b> coin</span><span class="rb"><b id="rubies">0</b> rubies</span></div><button id="gear" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M12 2 14 5.500 18 4.500 18.500 8.500 22 10.500 20 14 21.500 17.500 17.500 18.500 16 22 12 20.500 8 22 6.500 18.500 2.500 17.500 4 14 2 10.500 5.500 8.500 6 4.500 10 5.500ZM12 9A3.500 3.500 0 1 0 12 16 3.500 3.500 0 0 0 12 9Z"/></svg></button></div>
+    <button id="depth"><b></b><span></span><i></i></button>
+    <div id="buffs"></div>
+    <div id="boss" hidden><b></b><div class="hp"><i></i></div><span></span></div>
+  </header>
+  <aside id="left"><button class="meter" id="cask" aria-label="Caskets"><i class="sm" data-s="casket"></i><div><i></i></div><b></b></button><button class="meter" id="reli" aria-label="Reliquaries"><i class="sm" data-s="reliq"></i><div><i></i></div><b></b></button><button class="meter" id="bowl" aria-label="The beggar's bowl"><i class="sm" data-s="bowl"></i><div><i></i></div><b></b></button></aside>
+  <aside id="right"><button id="ob" aria-label="Fight the obelisk"><i></i><b></b></button><button id="up" aria-label="Go deeper"><svg viewBox="0 0 24 24"><path d="M12 20 4 10h5V3h6v7h5Z"/></svg></button><button id="down" aria-label="Go back up"><svg viewBox="0 0 24 24"><path d="M12 4 20 14h-5v7H9v-7H4Z"/></svg></button></aside>
+  <p id="hint" aria-live="polite"></p>
+  <div id="drops" aria-live="polite"></div>
+  <div id="rites" role="group" aria-label="Rites"></div>
+  <section id="panel" hidden><div class="scroll"></div></section>
+  <nav id="tabs">
+    <button data-p="smelt"><svg viewBox="0 0 32 32"><path d="M5 7h22l-3 9H8ZM10 18h12l2 4H8ZM6 24h20v4H6Z"/></svg><span>Smelt</span><i></i></button>
+    <button data-p="temper"><svg viewBox="0 0 32 32"><path d="M4 11C10 4 21 3 28 9L27 12C23 9.500 20 9 18.500 9.200L19 29h-4.500L14 9.300C11 9.500 7 11 4.500 14Z"/></svg><span>Temper</span><i></i></button>
+    <button data-p="wings"><svg viewBox="0 0 32 32"><path d="M16 9c3 0 4.500 2.200 4.500 5 0 1.800-.8 3-2 3.800V21h-5v-3.200c-1.200-.8-2-2-2-3.800 0-2.800 1.500-5 4.500-5ZM10 13C8 8 5 6 1 6c0 6 2 10 9 13ZM22 13c2-5 5-7 9-7 0 6-2 10-9 13Z"/></svg><span>Wings</span><i></i></button>
+    <button data-p="relics"><svg viewBox="0 0 32 32"><path d="M16 2 18 8 24.500 5.500 23 12 29.500 16 23 19.500 24.500 26 18 24 16 30 13.500 24 7.500 26.500 9 20 2.500 16 9 12 7 5.500 13.500 8ZM16 11l-4 5 4 5 4-5Z"/></svg><span>Relics</span><i></i></button>
+    <button data-p="forge"><svg viewBox="0 0 32 32"><path d="M3 10h9v-3h17v5c-5 0-8 2-8 5v2h3l2 7H9l2-7h3v-2C8 17 4 14.500 3 10Z"/></svg><span>Forge</span><i></i></button>
+    <button data-p="grave"><svg viewBox="0 0 32 32"><path d="M8 25V12a8 8 0 0 1 16 0v13ZM14.500 9v3h-3v3h3v6h3v-6h3v-3h-3V9ZM4 26h24v3H4Z"/></svg><span>Grave</span><i></i></button>
+  </nav>
+  <div id="scene" hidden></div>
+  <section id="title"><h1>Gravedeep</h1><div class="go"><button id="begin" class="stone" disabled>Lighting the lantern</button><p id="last"></p></div></section>
+</main>
+<noscript>Gravedeep needs JavaScript to run.</noscript>
+<script src="tune.js?v=07f9bd1a93"></script><script src="core.js?v=07f9bd1a93"></script><script src="gl.js?v=07f9bd1a93"></script><script src="sound.js?v=07f9bd1a93"></script><script src="main.js?v=07f9bd1a93"></script>
+</body>
+</html>
