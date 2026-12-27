@@ -1,5 +1,9 @@
 # What changed
 
+## Auto button, December 27, 2026
+- New Auto button under the floor arrows. On: you go down as soon as a floor opens. Off: you stay and farm
+- Going back up turns it off by itself. Turning it on takes you to the deepest open floor
+
 ## Obelisk fix, December 27, 2026
 - An obelisk heals completely if time runs out before it falls
 - The fight screen shows about how much damage you'd do in 30 seconds, green when it's enough. The obelisk button turns red when you can win
