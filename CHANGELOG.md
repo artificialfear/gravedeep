@@ -1,5 +1,9 @@
 # What changed
 
+## Taps and chests, December 28, 2026
+- Buttons answer as your finger lifts, even with the other thumb on the rocks or a small slide
+- Opening a casket or reliquary draws far less: the light is one small picture, and the mine behind holds still
+
 ## Wings, laid out again, December 28, 2026
 - Your flock, then a box with every bonus that is active, then masks, then upgrades
 - Each mask has minus and plus for how many wear it. No more picking a skull first
