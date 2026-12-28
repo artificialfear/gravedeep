@@ -48,4 +48,8 @@ test('echoes: after a burial, in order, once a life, and they only pay a little'
 });
 test('losing to an echo costs no wait', () => { const s = C.fresh(), w = C.live(); s.ob = s.echoTo = 5; s.echo = 4; C.fight(s, w, true); run(s, w, 31, { x: 0, y: 0 }, rng(1)); A.deepEqual([s.echo, s.obWait, w.fight], [4, 0, null]); });
 test('Weight of the Dead shows what it really gives', () => { const s = C.fresh(); s.relics.nail = 0; s.relics.candle = 60; s.relics.shackle = 23; const d = C.pickDmg(s); s.tree.hoard = 1; near(C.pickDmg(s), d * (1 + C.hoardX(s))); near(C.hoardX(s), .415); });
+test('temper all buys what it says, pick first, and leaves nothing affordable', () => {
+  const s = C.fresh(); s.lv = 20; s.coin = 1e6; for (let i = 0; i < 6; i++) s.bar[i] = 400; const was = JSON.stringify(s), n = C.temperCan(s); A.equal(JSON.stringify(s), was); A.equal(C.temperAll(s), n); A(n > 10); A.equal(Object.values(s.temper).reduce((a, b) => a + b), n + Object.values(JSON.parse(was).temper).reduce((a, b) => a + b)); A.equal(C.temperAll(s), 0); A(s.temper.edge > 0 && s.temper.cruel === 0); A(Object.values(s.bar).every(b => b >= 0) && s.coin >= 0);
+  const q = C.fresh(); q.lv = 3; const c = C.temperCost(q, 'edge'); q.bar[c.i] = c.bars; q.coin = c.coin; C.temperAll(q); A.equal(q.temper.edge, 1);
+});
 console.log(n + ' passed');

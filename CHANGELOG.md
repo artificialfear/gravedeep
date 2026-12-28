@@ -1,5 +1,8 @@
 # What changed
 
+## Temper All, December 28, 2026
+- One button buys every Temper level you can pay for, a level each from the top, pick first
+
 ## Restless Hands, December 28, 2026
 - Hold a rite on the floor to make it perform itself, and hold it again to stop
 - The automatic rite has a blue frame marked auto

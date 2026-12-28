@@ -39,6 +39,9 @@
     const o = keys(T.temper).indexOf(k), i = Math.min(N - 1, Math.floor(o * .55 + l / 3.2)); return { i, bars: 3 + l * 2, coin: Math.ceil(12 * Math.pow(1.9, o * .8) * Math.pow(1.34, l)) };
   }
   const shown = (s, k) => Math.max(s.lv, 0) >= T.temper[k].lv;
+  // one level each from the top of the list, round and round, until nothing more can be paid for. the pick always goes first
+  function temperAll(s) { let n = 0, go = true; while (go) { go = false; for (const k in T.temper) if (temper(s, k)) { n++; go = true; } } return n; }
+  const temperCan = s => temperAll({ ...s, bar: { ...s.bar }, temper: { ...s.temper } });
   function temper(s, k) { const c = temperCost(s, k); if (!shown(s, k) || s.temper[k] >= T.temper[k].max || s.bar[c.i] < c.bars || s.coin < c.coin) return false; s.bar[c.i] -= c.bars; s.coin -= c.coin; s.temper[k]++; return true; }
   function smelt(s, i, n, rnd) {
     rnd = rnd || Math.random; const c = smeltCost(i, s), k = Math.min(n, Math.floor(s.ore[i] / c + 1e-9)); if (k < 1) return 0; let made = 0, used = 0; const free = hr(s, 'lung'), two = tp(s, 'smelt') + .1 * sk(s, 'heat');
@@ -190,6 +193,6 @@
   const UU = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc'];
   function fmt(x) { if (x < 1000) return x < 10 && x % 1 > .05 && x % 1 < .95 ? x.toFixed(1) : String(Math.floor(x + 1e-6)); let e = Math.floor(Math.log10(x) / 3 + 1e-9), m = x / Math.pow(10, e * 3); if (m >= 999.5) { m /= 1000; e++; } return e < UU.length ? (m < 10 ? m.toFixed(2) : m < 100 ? m.toFixed(1) : m.toFixed(0)) + UU[e] : x.toExponential(2).replace('e+', 'e'); }
 
-  root.Core = { held, hoardX, echoes, echoPay, wear, doff, buyMask, worn, lvX, OA, tally, oathsOpen, oathDone, keep, mark, markCost, obSecs, refill, SK, sk, carve, skillOpen, buySigil, shard, sigilsFor, strike, riteCap, bowlBank, heirMax, forgeMax, awayMax, slotNext, slotOk, floorX, T, N, HL, HID, tierOf, fresh, live, step, fight, bury, away, go, backTo, oresAt, spawn, perform, temper, temperCost, shown, smelt, sell, smeltCost, price, grind, dustPrice, famCost, famUp, famSlot, mask, forge, forgeCost, learn, unearth, heir, heirNew, heirUp, tierOwned, openReli, openCask, drink, bowl, bowlWait, load, pack, unpack, fmt, need, cap, clearsFor, region, mixOf, canBury, embersNow, obHpOf, fightDmg, obArm, obX, pickDmg, rate, critC, critX, reach, riteDmg, famDmg, famRate, rockHp, caskNeed, reliNeed, gildC, hr, rl, YH };
+  root.Core = { temperAll, temperCan, held, hoardX, echoes, echoPay, wear, doff, buyMask, worn, lvX, OA, tally, oathsOpen, oathDone, keep, mark, markCost, obSecs, refill, SK, sk, carve, skillOpen, buySigil, shard, sigilsFor, strike, riteCap, bowlBank, heirMax, forgeMax, awayMax, slotNext, slotOk, floorX, T, N, HL, HID, tierOf, fresh, live, step, fight, bury, away, go, backTo, oresAt, spawn, perform, temper, temperCost, shown, smelt, sell, smeltCost, price, grind, dustPrice, famCost, famUp, famSlot, mask, forge, forgeCost, learn, unearth, heir, heirNew, heirUp, tierOwned, openReli, openCask, drink, bowl, bowlWait, load, pack, unpack, fmt, need, cap, clearsFor, region, mixOf, canBury, embersNow, obHpOf, fightDmg, obArm, obX, pickDmg, rate, critC, critX, reach, riteDmg, famDmg, famRate, rockHp, caskNeed, reliNeed, gildC, hr, rl, YH };
   if (typeof module !== 'undefined') module.exports = root.Core;
 })(typeof window !== 'undefined' ? window : globalThis);
