@@ -55,6 +55,10 @@
   function famSlot(s) { const q = slotNext(s); if (!slotOk(s)) return false; s.dust -= q.dust || 0; s.rubies -= q.rubies || 0; s.slots++; return true; }
   // bought once, worn by as many as like, and every wearer adds its own share
   const worn = (s, m) => { let n = 0; for (let j = 0; j < s.slots; j++) if (s.mask[j] === m) n++; return n; };
+  // put one more on, or take one off. buying one puts it on a bare head, if there is one
+  function wear(s, m) { const i = s.mask.slice(0, s.slots).indexOf('bare'); if (i < 0 || m === 'bare' || !s.masks[m]) return false; s.mask[i] = m; return true; }
+  function doff(s, m) { const i = s.mask.slice(0, s.slots).lastIndexOf(m); if (i < 0 || m === 'bare') return false; s.mask[i] = 'bare'; return true; }
+  function buyMask(s, m) { const M = T.familiar.masks[m]; if (s.masks[m] || s.ob < M.ob || s.dust < M.dust) return false; s.dust -= M.dust; s.masks[m] = 1; wear(s, m); return true; }
   function mask(s, i, m) { const M = T.familiar.masks[m]; if (!s.masks[m]) { if (s.ob < M.ob || s.dust < M.dust) return false; s.dust -= M.dust; s.masks[m] = 1; } s.mask[i] = m; return true; }
   const forgeCost = (s, k) => Math.ceil(T.forge[k].base * Math.pow(T.forge[k].grow, s.forge[k]));
   function forge(s, k) { const c = forgeCost(s, k); if (s.ob < T.forge[k].ob || s.forge[k] >= forgeMax(s, k) || s.rubies < c) return false; s.rubies -= c; s.forge[k]++; return true; }
@@ -183,6 +187,6 @@
   const UU = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc'];
   function fmt(x) { if (x < 1000) return x < 10 && x % 1 > .05 && x % 1 < .95 ? x.toFixed(1) : String(Math.floor(x + 1e-6)); let e = Math.floor(Math.log10(x) / 3 + 1e-9), m = x / Math.pow(10, e * 3); if (m >= 999.5) { m /= 1000; e++; } return e < UU.length ? (m < 10 ? m.toFixed(2) : m < 100 ? m.toFixed(1) : m.toFixed(0)) + UU[e] : x.toExponential(2).replace('e+', 'e'); }
 
-  root.Core = { worn, lvX, OA, tally, oathsOpen, oathDone, keep, mark, markCost, obSecs, refill, SK, sk, carve, skillOpen, buySigil, shard, sigilsFor, strike, riteCap, bowlBank, heirMax, forgeMax, awayMax, slotNext, slotOk, floorX, T, N, HL, HID, tierOf, fresh, live, step, fight, bury, away, go, backTo, oresAt, spawn, perform, temper, temperCost, shown, smelt, sell, smeltCost, price, grind, dustPrice, famCost, famUp, famSlot, mask, forge, forgeCost, learn, unearth, heir, heirNew, heirUp, tierOwned, openReli, openCask, drink, bowl, bowlWait, load, pack, unpack, fmt, need, cap, clearsFor, region, mixOf, canBury, embersNow, obHpOf, fightDmg, obArm, obX, pickDmg, rate, critC, critX, reach, riteDmg, famDmg, famRate, rockHp, caskNeed, reliNeed, gildC, hr, rl, YH };
+  root.Core = { wear, doff, buyMask, worn, lvX, OA, tally, oathsOpen, oathDone, keep, mark, markCost, obSecs, refill, SK, sk, carve, skillOpen, buySigil, shard, sigilsFor, strike, riteCap, bowlBank, heirMax, forgeMax, awayMax, slotNext, slotOk, floorX, T, N, HL, HID, tierOf, fresh, live, step, fight, bury, away, go, backTo, oresAt, spawn, perform, temper, temperCost, shown, smelt, sell, smeltCost, price, grind, dustPrice, famCost, famUp, famSlot, mask, forge, forgeCost, learn, unearth, heir, heirNew, heirUp, tierOwned, openReli, openCask, drink, bowl, bowlWait, load, pack, unpack, fmt, need, cap, clearsFor, region, mixOf, canBury, embersNow, obHpOf, fightDmg, obArm, obX, pickDmg, rate, critC, critX, reach, riteDmg, famDmg, famRate, rockHp, caskNeed, reliNeed, gildC, hr, rl, YH };
   if (typeof module !== 'undefined') module.exports = root.Core;
 })(typeof window !== 'undefined' ? window : globalThis);

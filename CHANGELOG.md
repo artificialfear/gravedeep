@@ -1,5 +1,10 @@
 # What changed
 
+## Wings, laid out again, December 28, 2026
+- Your flock, then a box with every bonus that is active, then masks, then upgrades
+- Each mask has minus and plus for how many wear it. No more picking a skull first
+- Bone Dust is bought from the bar at the top
+
 ## Names, December 28, 2026
 - Every item, rite, skill, upgrade and oath has its name in capitals
 - The number of draughts you hold sits beside the name, not on the Drink button

@@ -51,9 +51,9 @@ const TUNE = {
     dmg: .35, perSec: 2, reach: .24, move: .9,
     masks: {
       bare: { name: 'Bare Skull', dust: 0, ob: 0, text: 'It digs.', tint: [1, .96, .86] },
-      pyre: { name: 'Pyre Mask', dust: 80, ob: 2, text: 'Throws a firepot whenever you hold a full store.', tint: [1.3, .55, .28] },
-      miser: { name: 'Miser’s Mask', dust: 200, ob: 4, text: 'Drops 15% of a rock’s worth in coin.', tint: [1.3, 1.0, .40] },
-      plague: { name: 'Plague Mask', dust: 400, ob: 6, text: 'Performs a random rite every 40 seconds.', tint: [.55, 1.05, .60] },
+      pyre: { name: 'Pyre Mask', tag: 'Throws spare firepots.', dust: 80, ob: 2, text: 'Throws a firepot whenever you hold a full store.', tint: [1.3, .55, .28] },
+      miser: { name: 'Miser’s Mask', tag: 'Rocks also pay coin.', dust: 200, ob: 4, text: 'Drops 15% of a rock’s worth in coin.', tint: [1.3, 1.0, .40] },
+      plague: { name: 'Plague Mask', tag: 'Casts free rites.', dust: 400, ob: 6, text: 'Performs a random rite every 40 seconds.', tint: [.55, 1.05, .60] },
     },
   },
   dust: { base: 40, grow: 1.004 }, // coin for one bone dust
