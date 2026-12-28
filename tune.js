@@ -68,7 +68,7 @@ const TUNE = {
   draughts: {
     broth: { name: 'Black broth', secs: 180, text: 'Pick damage doubled.', tint: [.75, .10, .06] },
     honey: { name: 'Grave honey', secs: 300, text: 'Experience doubled.', tint: [.95, .62, .12] },
-    eye: { name: 'Crow’s eye', secs: 240, text: '25% more swings strike true.', tint: [.35, .55, .95] },
+    eye: { name: 'Crow’s eye', secs: 240, text: '25% more true strikes.', tint: [.35, .55, .95] },
     tithe: { name: 'Pauper’s tithe', secs: 300, text: 'Ore gives double.', tint: [.35, .75, .30] },
   },
   meter: { cask: 60, caskGrow: 1.05, reli: 400, reliGrow: 1.07 }, // rocks' worth of damage to fill

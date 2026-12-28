@@ -1,5 +1,9 @@
 # What changed
 
+## The draught shelf, December 28, 2026
+- Draughts sit on a shelf, one to a row, each in its own color, with a bar showing the time left
+- Drink one of each with a single tap
+
 ## The graveyard, December 28, 2026
 - Being buried shows it: earth goes over you, then your own headstone, with the level, floor and length of that life
 - The embers you earned burn in the ground, with the word smoldering beneath them
