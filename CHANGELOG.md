@@ -1,5 +1,8 @@
 # What changed
 
+## Obelisk button, December 28, 2026
+- It pulses when you can win: blue for an echo, orange for a new obelisk
+
 ## Weight of the Dead, December 28, 2026
 - The skill shows what its bonus comes to right now, and from how many relics
 
