@@ -1,5 +1,8 @@
 # What changed
 
+## New name, December 27, 2026
+- Gravedeep is now Idle Death. The link and saved games stay the same
+
 ## A floor for every ore, December 27, 2026
 - Each of the 12 ores has its own background, which arrives with the ore every three floors
 - A message and a flash of color mark each new ore the first time it's found

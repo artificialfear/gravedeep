@@ -1,8 +1,8 @@
-# Gravedeep (working title): handoff
+# Idle Death: handoff
 
 Made for Mat's brother, who wanted the way Idle Obelisk Miner plays with a dark Diablo 2 look. The mechanics follow that game's; every name, picture, sound, line of text and number is our own. Keep it that way. Dark Obelisk (repo dark-obelisk) is a separate, finished-for-now game: leave it alone.
 
-- `tune.js` all numbers and names. The title is its first line (also in index.html, manifest, README; saves use the `gravedeep` prefix)
+- `tune.js` all numbers and names. The title is its first line (also in index.html, manifest, README; it was called Gravedeep until December 27, 2026: the repo, the web address and the save keys keep `gravedeep`, since changing them would break links or lose progress)
 - `core.js` rules, no screen. `main.js` screen and input: draws on a grid about 180 pixels wide, scaled up by a whole number. `sound.js` playback
 - Art: pixel art since December 27, 2026 (Mat's brother wanted it closer to the original's style). `tools/pixart.py` draws everything into art/. Ores, wings, the pick and small icons are reduced from sculpted passes: compile tools/figs.cpp with `g++ -O3 -ffast-math -march=native -pthread`, run it with argument 1, output in /tmp/bake. Obelisks, floors, chests, skulls and the title are drawn in pixart.py itself. There is no pickaxe on screen (removed at Mat's request, it took too much space): the dashed ring shows where the swing lands and brightens on a hit
 - Floors: one per ore, `floor0`-`floor11` in ore order, picked by `mixOf(depth).i`. 0, 2 and 10 are drawn in pixart.py, the rest in tools/pixfloors.py (runs alone, needs no baked passes). `glow3/7/10/11` are the seams that pulse. Obelisk fights always use floor 10

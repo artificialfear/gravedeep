@@ -1,6 +1,6 @@
 // Every number and every name. Change the game here.
 const TUNE = {
-  title: 'Gravedeep',
+  title: 'Idle Death',
   ores: [ // [ore, ingot, glow colour, shape]
     ['Ashstone', 'Ash ingot', [.62, .60, .56], 0], ['Grave Iron', 'Grave iron', [.52, .30, .20], 0], ['Saltbone', 'Bone ingot', [.85, .77, .58], 2],
     ['Witchsilver', 'Witchsilver', [.45, .62, .70], 1], ['Bloodglass', 'Bloodglass', [.80, .10, .08], 1], ['Plague Copper', 'Plague copper', [.24, .56, .36], 0],

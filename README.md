@@ -1,4 +1,4 @@
-# Gravedeep
+# Idle Death
 
 Break the ore, feed the forge, bring down the obelisk. An idle mining game for phones, held upright, sound on.
 
