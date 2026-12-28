@@ -1,5 +1,8 @@
 # What changed
 
+## Marks in sight, December 28, 2026
+- Your marks and the Close button stay at the top while you scroll the oaths. Sigils do the same under Skills
+
 ## A new coat for ten screens, December 28, 2026
 - Temper, Forge, heirlooms, marks and familiar upgrades: a picture, a level bar and a price button for each. 41 icons
 - Wings shows each familiar in its own mask, and masks are portraits you look at before you buy
