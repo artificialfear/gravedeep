@@ -6,7 +6,7 @@ function manage(s, w, r) {
   for (let i = 0; i < C.N; i++) { const c = C.temperCost(s, 'edge'); if (i >= c.i - 3) C.smelt(s, i, 1e9, r); if (i < c.i - 1) C.sell(s, i, 1e12); }
   for (let g = 0; g < 80; g++) { let did = C.temper(s, 'edge'); for (const k of K(T.temper)) if (k !== 'edge') { const c = C.temperCost(s, k), e = C.temperCost(s, 'edge'); if (c.i !== e.i || s.bar[c.i] > c.bars * 3) did = C.temper(s, k) || did; } if (!did) break; }
   if (s.slots) { if (s.coin > C.dustPrice(s) * 20) C.grind(s, Math.floor(s.coin * .3 / C.dustPrice(s))); for (const k of K(s.fam)) C.famUp(s, k); for (const m of ['pyre', 'miser', 'plague']) if (!s.masks[m]) C.mask(s, ['pyre', 'miser', 'plague'].indexOf(m), m); }
-  for (const k of K(C.SK)) C.carve(s, k); if (s.ob >= 4 && s.rubies > 400) C.buySigil(s); for (const k of K(T.rites)) C.learn(s, k); for (const k of K(T.forge)) C.forge(s, k); for (const t of [0, 1]) while (C.unearth(s, t, r)); for (let g = 0; g < 50; g++) if (!C.HID.map(h => C.heir(s, h)).some(Boolean)) break;
+  for (const o of C.oathsOpen(s)) if (C.keep(s, o[0])) (s.log_ = s.log_ || []).push(o[0]); for (const k of K(T.marks)) C.mark(s, k); for (const k of K(C.SK)) C.carve(s, k); if (s.ob >= 4 && s.rubies > 400) C.buySigil(s); for (const k of K(T.rites)) C.learn(s, k); for (const k of K(T.forge)) C.forge(s, k); for (const t of [0, 1]) while (C.unearth(s, t, r)); for (let g = 0; g < 50; g++) if (!C.HID.map(h => C.heir(s, h)).some(Boolean)) break;
 }
 function play(hours, hold, seed, cb) {
   const s = C.fresh(), w = C.live(), r = rng(seed), log = []; let t = 0, m = 0, stuck = 0, since = 0; const D = .1, note = (...a) => log.push([(t / 60).toFixed(1), ...a]);
@@ -19,4 +19,4 @@ function play(hours, hold, seed, cb) {
   return { s, log };
 }
 module.exports = { play, rng };
-if (require.main === module) { const { s, log } = play(+process.argv[2] || 6, +process.argv[3] || .5, 3); console.log(log.map(a => a.join(' ')).join(' | ')); console.log({ ob: s.ob, buried: s.buried, best: s.best, relics: s.relics, heir: s.heir, fam: s.fam, forge: s.forge, rubies: s.rubies, sigils: s.sigils, skills: K(s.tree).length + '/' + K(C.SK).length, embers: s.embers }); }
+if (require.main === module) { const { s, log } = play(+process.argv[2] || 6, +process.argv[3] || .5, 3); console.log(log.map(a => a.join(' ')).join(' | ')); console.log({ ob: s.ob, buried: s.buried, best: s.best, relics: s.relics, heir: s.heir, fam: s.fam, forge: s.forge, rubies: s.rubies, sigils: s.sigils, skills: K(s.tree).length + '/' + K(C.SK).length, embers: s.embers, oaths: K(s.oaths).length, mk: s.mk, marks: s.marks, count: s.count }); }

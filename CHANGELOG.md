@@ -1,5 +1,11 @@
 # What changed
 
+## Oaths, a bigger fight and a homecoming, December 28, 2026
+- Oaths: 36 long goals behind the scroll on the left, open after obelisk 3. Each pays marks, which buy six kinds of permanent upgrade
+- Obelisks crack and lose pieces as you hurt them, big hits land harder, the last five seconds toll, and at the end they come crashing down
+- Coming back shows what your familiars did, counted up line by line, and opens any reliquary on the spot
+- With Auto on, familiars dig deeper while you're away, and pick an easier floor if the rocks are too hard for them
+
 ## Lit buttons, December 28, 2026
 - Every button you can press is lit red with gold letters, and the main one on each screen pulses. Dark means not yet
 - The Fight button only pulses when you can win
