@@ -1,7 +1,7 @@
 # What changed
 
 ## Marks in sight, December 28, 2026
-- Your marks and the Close button stay at the top while you scroll the oaths. Sigils do the same under Skills
+- Your marks and the Close button stay at the top while you scroll the oaths. Sigils do the same under Skills, embers under Grave and bone dust under Wings
 
 ## A new coat for ten screens, December 28, 2026
 - Temper, Forge, heirlooms, marks and familiar upgrades: a picture, a level bar and a price button for each. 41 icons
