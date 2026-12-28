@@ -15,6 +15,7 @@ const TUNE = {
   gild: { chance: .02, x: 5 },
   bury: { level: 20, base: 14, grow: 1.09 },
   away: { hours: 12, rate: .5, min: 60, screen: 300, slow: 90 },
+  echo: { rubies: .15, ember: .03, cask: 3 }, // beaten obelisks, back after a burial: part of the rubies, more embers for this life, a casket every third
   obelisk: { temper: n => 1 + .024 * (4 + 8 * n), hp: 3000, hpGrow: 3.8, armour: 10, armourGrow: 2.2, secs: 30, wait: n => Math.min(900, 120 + 90 * n), rubies: n => 60 + 20 * n },
   // bought with coin and ingots, lost when you are buried. lv = your level when it opens
   temper: {

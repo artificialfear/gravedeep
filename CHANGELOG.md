@@ -1,5 +1,10 @@
 # What changed
 
+## Echoes, December 28, 2026
+- After a burial, every obelisk you had beaten comes back as an echo, weakest first, each once a life
+- An echo pays 15% of the rubies, 3% more embers at your next burial, and every third one a casket
+- The next new obelisk can be fought at any time, and nothing you unlocked is locked again
+
 ## Taps and chests, December 28, 2026
 - Buttons answer as your finger lifts, even with the other thumb on the rocks or a small slide
 - Opening a casket or reliquary draws far less: the light is one small picture, and the mine behind holds still
