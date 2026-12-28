@@ -47,4 +47,5 @@ test('echoes: after a burial, in order, once a life, and they only pay a little'
   const old = JSON.parse(JSON.stringify(s)); delete old.echo; delete old.echoTo; A.equal(C.echoes(C.load(old)), 3); old.buried = 0; A.equal(C.echoes(C.load(old)), 0);
 });
 test('losing to an echo costs no wait', () => { const s = C.fresh(), w = C.live(); s.ob = s.echoTo = 5; s.echo = 4; C.fight(s, w, true); run(s, w, 31, { x: 0, y: 0 }, rng(1)); A.deepEqual([s.echo, s.obWait, w.fight], [4, 0, null]); });
+test('Weight of the Dead shows what it really gives', () => { const s = C.fresh(); s.relics.nail = 0; s.relics.candle = 60; s.relics.shackle = 23; const d = C.pickDmg(s); s.tree.hoard = 1; near(C.pickDmg(s), d * (1 + C.hoardX(s))); near(C.hoardX(s), .415); });
 console.log(n + ' passed');

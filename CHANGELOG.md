@@ -1,5 +1,8 @@
 # What changed
 
+## Weight of the Dead, December 28, 2026
+- The skill shows what its bonus comes to right now, and from how many relics
+
 ## Skills header, December 28, 2026
 - Sigils stand alone, and shards are a bar that fills toward the next one
 
