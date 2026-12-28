@@ -1,5 +1,9 @@
 # What changed
 
+## Restless Hands, December 28, 2026
+- Hold a rite on the floor to make it perform itself, and hold it again to stop
+- The automatic rite has a blue frame marked auto
+
 ## Obelisk button, December 28, 2026
 - It pulses when you can win: blue for an echo, orange for a new obelisk
 
