@@ -1,8 +1,8 @@
-# Idle Death: handoff
+# Gravedeep: handoff
 
 Made for Mat's brother, who wanted the way Idle Obelisk Miner plays with a dark Diablo 2 look. The mechanics follow that game's; every name, picture, sound, line of text and number is our own. Keep it that way. Dark Obelisk (repo dark-obelisk) is a separate, finished-for-now game: leave it alone.
 
-- `tune.js` all numbers and names. The title is its first line (also in index.html, manifest, README; it was called Gravedeep until December 27, 2026: the repo, the web address and the save keys keep `gravedeep`, since changing them would break links or lose progress)
+- `tune.js` all numbers and names. The title is its first line (also in index.html, manifest, README; it was Idle Death for one night, December 27, 2026, then went back)
 - `core.js` rules, no screen. `main.js` screen and input: draws on a grid about 180 pixels wide, scaled up by a whole number. `sound.js` playback
 - Art: pixel art since December 27, 2026 (Mat's brother wanted it closer to the original's style). `tools/pixart.py` draws everything into art/. Ores, wings, the pick and small icons are reduced from sculpted passes: compile tools/figs.cpp with `g++ -O3 -ffast-math -march=native -pthread`, run it with argument 1, output in /tmp/bake. Obelisks, floors, chests, skulls and the title are drawn in pixart.py itself. There is no pickaxe on screen (removed at Mat's request, it took too much space): the dashed ring shows where the swing lands and brightens on a hit
 - Floors: one per ore, `floor0`-`floor11` in ore order, picked by `mixOf(depth).i`. 0, 2 and 10 are drawn in pixart.py, the rest in tools/pixfloors.py (runs alone, needs no baked passes). `glow3/7/10/11` are the seams that pulse. Obelisk fights always use floor 10
@@ -16,5 +16,7 @@ How it maps: ore to ingots (bars), Temper (upgrades), rites (bombs), familiars a
 Skill tree: all in `skills` in tune.js (place, cost, what opens it, text); effects are the `sk(s, 'key')` calls in core.js; icons are `sk_` in pixart.py, one per skill, in tune.js order. Changing a `text` number means changing core.js too. Pacing over 15 simulated players: obelisk 5 at about 24 minutes, first burial about 60, obelisk 7 about 175. All 25 skills cost 173 sigils; the simulated player had 12 after 10 hours and 21 after 30.
 
 Obelisks heal fully after a failed attempt (Mat's call); `fightDmg` in core.js estimates a full fight and drives the button, the hint and the fight screen.
+
+Hold for info: `TIP` in main.js has one entry per kind of thing (rite, temper, relic...). A button is matched by its `data-a`, `data-k`, `data-p` or id; anything else needs `data-tip="kind key"`. A new system needs a new entry, and play.js fails if a panel button has none.
 
 Not built: challenges, contracts, cards, pets, veins and statues, stargazing, archaeology, fishing, later worlds.

@@ -1,5 +1,11 @@
 # What changed
 
+## Hold for info, December 28, 2026
+- Hold a finger on almost anything to see what it does, with your own numbers. Letting go never presses it
+- The top bar has a dark backing, so it reads clearly over the skull walls
+- The Auto button is no longer cut off when a panel is open
+- The name is Gravedeep again
+
 ## New name, December 27, 2026
 - Gravedeep is now Idle Death. The link and saved games stay the same
 

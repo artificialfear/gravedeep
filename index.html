@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Idle Death</title>
+<title>Gravedeep</title>
 <meta name="description" content="Break the ore. Feed the forge. Bring down the obelisk.">
-<meta property="og:title" content="Idle Death"><meta property="og:description" content="Break the ore. Feed the forge. Bring down the obelisk."><meta property="og:image" content="https://artificialfear.github.io/gravedeep/art/thumb.png">
+<meta property="og:title" content="Gravedeep"><meta property="og:description" content="Break the ore. Feed the forge. Bring down the obelisk."><meta property="og:image" content="https://artificialfear.github.io/gravedeep/art/thumb.png">
 <meta name="theme-color" content="#050302">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Idle Death">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Gravedeep">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="art/icon-192.png"><link rel="apple-touch-icon" href="art/icon-180.png">
-<link rel="stylesheet" href="style.css?v=7c58d37f00">
+<link rel="stylesheet" href="style.css?v=5332cac50a">
 </head>
 <body>
 <main id="stage">
   <canvas id="gl"></canvas><canvas id="fx"></canvas>
   <button id="wall" aria-label="The floor. Hold to mine."></button>
   <header id="hud">
-    <div class="row"><div class="lvl"><b id="lv">Level 1</b><div id="xp"><i></i></div></div><div class="purse"><span><b id="coin">0</b> coin</span><span class="rb"><b id="rubies">0</b> rubies</span></div><button id="gear" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M12 2 14 5.500 18 4.500 18.500 8.500 22 10.500 20 14 21.500 17.500 17.500 18.500 16 22 12 20.500 8 22 6.500 18.500 2.500 17.500 4 14 2 10.500 5.500 8.500 6 4.500 10 5.500ZM12 9A3.500 3.500 0 1 0 12 16 3.500 3.500 0 0 0 12 9Z"/></svg></button></div>
+    <div class="row"><div class="lvl" data-tip="level"><b id="lv">Level 1</b><div id="xp"><i></i></div></div><div class="purse"><span data-tip="coin"><b id="coin">0</b> coin</span><span class="rb" data-tip="ruby"><b id="rubies">0</b> rubies</span></div><button id="gear" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M12 2 14 5.500 18 4.500 18.500 8.500 22 10.500 20 14 21.500 17.500 17.500 18.500 16 22 12 20.500 8 22 6.500 18.500 2.500 17.500 4 14 2 10.500 5.500 8.500 6 4.500 10 5.500ZM12 9A3.500 3.500 0 1 0 12 16 3.500 3.500 0 0 0 12 9Z"/></svg></button></div>
     <button id="depth"><b></b><span></span><em></em><i></i></button>
     <div id="buffs"></div>
     <div id="boss" hidden><b></b><div class="hp"><i></i></div><span></span></div>
@@ -37,9 +37,10 @@
     <button data-p="grave"><svg viewBox="0 0 32 32"><path d="M8 25V12a8 8 0 0 1 16 0v13ZM14.500 9v3h-3v3h3v6h3v-6h3v-3h-3V9ZM4 26h24v3H4Z"/></svg><span>Grave</span><i></i></button>
   </nav>
   <div id="scene" hidden></div>
-  <section id="title"><h1>Idle Death</h1><div class="go"><button id="begin" class="stone" disabled>Lighting the lantern</button><p id="last"></p></div></section>
+  <div id="tip" role="tooltip" hidden></div>
+  <section id="title"><h1>Gravedeep</h1><div class="go"><button id="begin" class="stone" disabled>Lighting the lantern</button><p id="last"></p></div></section>
 </main>
-<noscript>Idle Death needs JavaScript to run.</noscript>
-<script src="tune.js?v=7c58d37f00"></script><script src="core.js?v=7c58d37f00"></script><script src="sound.js?v=7c58d37f00"></script><script src="main.js?v=7c58d37f00"></script>
+<noscript>Gravedeep needs JavaScript to run.</noscript>
+<script src="tune.js?v=5332cac50a"></script><script src="core.js?v=5332cac50a"></script><script src="sound.js?v=5332cac50a"></script><script src="main.js?v=5332cac50a"></script>
 </body>
 </html>
