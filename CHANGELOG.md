@@ -1,5 +1,8 @@
 # What changed
 
+## Masks for everyone, December 28, 2026
+- A mask is bought once and every familiar can wear it at the same time. Each wearer adds its own share
+
 ## Marks in sight, December 28, 2026
 - Your marks and the Close button stay at the top while you scroll the oaths. Sigils do the same under Skills, embers under Grave and bone dust under Wings
 
