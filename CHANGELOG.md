@@ -1,5 +1,9 @@
 # What changed
 
+## Names, December 28, 2026
+- Every item, rite, skill, upgrade and oath has its name in capitals
+- The number of draughts you hold sits beside the name, not on the Drink button
+
 ## Masks for everyone, December 28, 2026
 - A mask is bought once and every familiar can wear it at the same time. Each wearer adds its own share
 

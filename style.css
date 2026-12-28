@@ -197,3 +197,6 @@ i.fly{display:block;width:76px;height:68px;background:url(art/fam.png?v=56592c80
 #panel.tall .skh{position:sticky;top:-14px;z-index:4;margin:-14px -14px 14px;padding:12px 14px 13px;background:var(--iron);border-bottom:3px solid var(--k);box-shadow:inset 0 -3px 0 var(--edge)}.skh .bt{min-height:42px}
 .pin{position:sticky;top:-14px;z-index:4;display:flex;align-items:center;gap:7px;min-height:46px;margin:-14px -14px 14px;padding:4px 16px 6px;background:var(--iron);border-bottom:3px solid var(--k);box-shadow:inset 0 -3px 0 var(--edge);color:var(--ash);font-size:20px;text-shadow:2px 2px 0 var(--k)}.pin b{font:400 26px/1 Txt,monospace;color:#fff2b0}.pin .up{width:32px;margin:-4px 0 -2px -4px}
 .mkd .all{color:var(--ash);font-size:17px}
+
+/* ---- how many you have goes with the name, not with the button */
+.shelf .dg{grid-template-columns:70px minmax(0,1fr) 72px}.shelf .dg>b{font-size:21px;white-space:nowrap}.dg>b em{margin-left:7px;font-style:normal;color:#fbd06a}.dg.none>b em{color:#725245}.shelf .gl{min-height:46px;font-size:21px!important}
