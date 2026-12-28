@@ -1,7 +1,7 @@
 // The rules, with no screen and no sound. Positions are in floor units: x -1..1, y -1.45..1.45
 (function (root) {
   const T = typeof TUNE !== 'undefined' ? TUNE : require('./tune.js'), N = T.ores.length, VER = 1, YH = 1.12;
-  const CK = {}; for (const k of ['pots', 'chains', 'rites', 'trues', 'savage', 'drinks', 'ingots', 'bowls', 'gilded', 'floors', 'hands', 'swift', 'pure', 'spare', 'coin', 'gone']) CK[k] = 0; const SK = T.skills.tree, sigilsFor = ob => { let k = 0; for (let i = 0; i < ob; i++) k += T.skills.sigils(i); return k; };
+  const CK = {}; for (const k of ['pots', 'chains', 'rites', 'trues', 'savage', 'drinks', 'ingots', 'bowls', 'gilded', 'floors', 'hands', 'swift', 'pure', 'spare', 'coin', 'gone', 'grave']) CK[k] = 0; const SK = T.skills.tree, sigilsFor = ob => { let k = 0; for (let i = 0; i < ob; i++) k += T.skills.sigils(i); return k; };
   const keys = Object.keys, zero = o => Object.fromEntries(keys(o).map(k => [k, 0])), HL = Object.assign({}, T.heirlooms[0].list, T.heirlooms[1].list), HID = keys(HL), tierOf = h => h in T.heirlooms[0].list ? 0 : 1;
   const sum = a => a.reduce((x, y) => x + y, 0);
 
@@ -143,7 +143,7 @@
   function fight(s, w) { if (w.fight || s.obWait > 0) return false; s.obHp = obHpOf(s.ob); w.fight = { t: obSecs(s), did: 0 }; w.chain = []; w.cd = .3; return true; }
 
   function bury(s, w) {
-    if (!canBury(s) || w && w.fight) return 0; const e = embersNow(s); s.embers += e; s.buried++; s.life = { t: 0, rites: 0 }; s.lv = 1; s.xp = 0; s.coin = 0; s.dustGot = 0; s.ore.fill(0); s.bar.fill(0); s.temper = zero(T.temper); s.depth = s.open = 1; s.clears = 0; if (sk(s, 'shallow')) { s.temper.edge = 9; s.depth = s.open = 4; } if (w) { w.rocks = []; w.next = .3; w.chain = []; } return e;
+    if (!canBury(s) || w && w.fight) return 0; const e = embersNow(s); s.embers += e; most(s, 'grave', e); s.buried++; s.life = { t: 0, rites: 0 }; s.lv = 1; s.xp = 0; s.coin = 0; s.dustGot = 0; s.ore.fill(0); s.bar.fill(0); s.temper = zero(T.temper); s.depth = s.open = 1; s.clears = 0; if (sk(s, 'shallow')) { s.temper.edge = 9; s.depth = s.open = 4; } if (w) { w.rocks = []; w.next = .3; w.chain = []; } return e;
   }
 
   // ---- while you were away: familiars alone, on the floor you left them

@@ -1,5 +1,10 @@
 # What changed
 
+## The graveyard, December 28, 2026
+- Being buried shows it: earth goes over you, then your own headstone, with the level, floor and length of that life
+- The embers you earned burn in the ground, with the word smoldering beneath them
+- It says when it was your richest grave, and whether you can afford an heirloom
+
 ## Levels that matter, December 28, 2026
 - Every level makes your pick, rites and familiars 2% stronger, until you are buried
 - Every tenth level gives a casket. The first time you ever reach it, also rubies and a reliquary. Tenth levels already reached are paid for

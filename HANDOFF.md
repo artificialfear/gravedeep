@@ -21,4 +21,6 @@ Hold for info: `TIP` in main.js has one entry per kind of thing (rite, temper, r
 
 Oaths (the original's challenges): `oaths.list` and `marks` in tune.js. An oath counts either a field of the save or something in `s.count`; add new counters to CK in core.js. `s.life` holds what only counts for the current life. Obelisk fights: `obelisk()` in main.js draws from a damaged copy (`ruin`), then from `blocks` as it falls. `away()` in core.js digs down floor by floor when Auto is on; floors slower than `away.slow` seconds are skipped.
 
+The buried screen: `bury()` puts the words, `pyre()` paints the graveyard and runs the fire (heat rises off a mask of the letters). `s.count.grave` is the most embers from one burial.
+
 Not built: contracts, cards, pets, veins and statues, stargazing, archaeology, fishing, later worlds.
