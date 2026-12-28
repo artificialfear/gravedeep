@@ -1,5 +1,11 @@
 # What changed
 
+## Levels that matter, December 28, 2026
+- Every level makes your pick, rites and familiars 2% stronger, until you are buried
+- Every tenth level gives a casket. The first time you ever reach it, also rubies and a reliquary. Tenth levels already reached are paid for
+- Each level flashes its number, and every tenth gets a proper moment
+- Obelisks are tougher to match
+
 ## Oaths, a bigger fight and a homecoming, December 28, 2026
 - Oaths: 36 long goals behind the scroll on the left, open after obelisk 3. Each pays marks, which buy six kinds of permanent upgrade
 - Obelisks crack and lose pieces as you hurt them, big hits land harder, the last five seconds toll, and at the end they come crashing down

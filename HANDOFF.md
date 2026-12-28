@@ -13,7 +13,7 @@ Made for Mat's brother, who wanted the way Idle Obelisk Miner plays with a dark 
 
 How it maps: ore to ingots (bars), Temper (upgrades), rites (bombs), familiars and masks (drones and suits), caskets and reliquaries (chests), beggar's bowl (freebie pack), Forge (workshop), burial and embers and heirlooms (prestige, points, artifacts).
 
-Skill tree: all in `skills` in tune.js (place, cost, what opens it, text); effects are the `sk(s, 'key')` calls in core.js; icons are `sk_` in pixart.py, one per skill, in tune.js order. Changing a `text` number means changing core.js too. Pacing over 15 simulated players: obelisk 5 at about 24 minutes, first burial about 60, obelisk 7 about 175. All 25 skills cost 173 sigils; the simulated player had 12 after 10 hours and 21 after 30.
+Skill tree: all in `skills` in tune.js (place, cost, what opens it, text); effects are the `sk(s, 'key')` calls in core.js; icons are `sk_` in pixart.py, one per skill, in tune.js order. Changing a `text` number means changing core.js too. Pacing over 9 simulated players: obelisk 5 at about 23 minutes, 7 at about 95, 8 at about 155, first burial about 64. `obelisk.temper` in tune.js offsets the 2% a level. All 25 skills cost 173 sigils; the simulated player had 12 after 10 hours and 21 after 30.
 
 Obelisks heal fully after a failed attempt (Mat's call); `fightDmg` in core.js estimates a full fight and drives the button, the hint and the fight screen.
 

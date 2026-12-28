@@ -11,11 +11,11 @@ const TUNE = {
   depth: { max: 36, clears: d => 4 + 2 * d, nodes: 9, next: .4 },
   rock: { hp: 6, hpGrow: 1.95, coin: 2, coinGrow: 1.30, xp: 3, xpGrow: 1.27, smelt: i => 5 + i },
   pick: { perSec: 3, reach: .27, crit: .03, critX: 2.5 },
-  level: { need: 90, grow: 1.215, cap: 30, perObelisk: 5 },
+  level: { need: 90, grow: 1.215, cap: 30, perObelisk: 5, each: .02, ten: 10 }, // each: pick damage a level. every tenth level: a casket, and the first time ever, rubies and a reliquary,
   gild: { chance: .02, x: 5 },
   bury: { level: 20, base: 14, grow: 1.09 },
   away: { hours: 12, rate: .5, min: 60, screen: 300, slow: 90 },
-  obelisk: { hp: 3000, hpGrow: 3.8, armour: 10, armourGrow: 2.2, secs: 30, wait: n => Math.min(900, 120 + 90 * n), rubies: n => 60 + 20 * n },
+  obelisk: { temper: n => 1 + .024 * (4 + 8 * n), hp: 3000, hpGrow: 3.8, armour: 10, armourGrow: 2.2, secs: 30, wait: n => Math.min(900, 120 + 90 * n), rubies: n => 60 + 20 * n },
   // bought with coin and ingots, lost when you are buried. lv = your level when it opens
   temper: {
     edge: { name: 'Whet the pick', lv: 1, max: 160, text: 'More damage with every swing.' },
