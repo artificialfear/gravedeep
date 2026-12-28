@@ -1,5 +1,8 @@
 # What changed
 
+## Skills header, December 28, 2026
+- Sigils stand alone, and shards are a bar that fills toward the next one
+
 ## Echoes, December 28, 2026
 - After a burial, every obelisk you had beaten comes back as an echo, weakest first, each once a life
 - An echo pays 15% of the rubies, 3% more embers at your next burial, and every third one a casket
