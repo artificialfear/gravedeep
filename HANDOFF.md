@@ -23,4 +23,6 @@ Oaths (the original's challenges): `oaths.list` and `marks` in tune.js. An oath 
 
 The buried screen: `bury()` puts the words, `pyre()` paints the graveyard and runs the fire (heat rises off a mask of the letters). `s.count.grave` is the most embers from one burial.
 
+Upgrade rows come from `ug()` in main.js; icons are `art/ups.png`, drawn by tools/pixups.py (needs no baked passes) in the order of `UPS`. A new temper, forge, heirloom, familiar or mark upgrade needs an icon at its place in that list. Tabs remember what you have seen in `ui.seen`.
+
 Not built: contracts, cards, pets, veins and statues, stargazing, archaeology, fishing, later worlds.

@@ -1,5 +1,16 @@
 # What changed
 
+## A new coat for ten screens, December 28, 2026
+- Temper, Forge, heirlooms, marks and familiar upgrades: a picture, a level bar and a price button for each. 41 icons
+- Wings shows each familiar in its own mask, and masks are portraits you look at before you buy
+- The obelisk stands above its own fight screen, with your damage measured against its health
+- Bigger relic cards, tighter smelting rows
+- Caskets and reliquaries shake, burst and throw light
+- Numbers sit beside the chests, and oaths have a proper button
+- The floor picker shows every ore and how much of it each floor holds
+- Shorter settings, with the save code tucked away
+- A menu tab lights up only for something new, and goes out once you've looked
+
 ## The draught shelf, December 28, 2026
 - Draughts sit on a shelf, one to a row, each in its own color, with a bar showing the time left
 - Drink one of each with a single tap

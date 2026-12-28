@@ -19,17 +19,17 @@ const TUNE = {
   // bought with coin and ingots, lost when you are buried. lv = your level when it opens
   temper: {
     edge: { name: 'Whet the pick', lv: 1, max: 160, text: 'More damage with every swing.' },
-    reach: { name: 'Longer haft', lv: 3, max: 15, each: .07, text: 'Your swing reaches 7% wider.' },
-    true: { name: 'Steady hand', lv: 6, max: 15, each: .02, text: '2% more swings strike true.' },
-    smelt: { name: 'Hotter crucible', lv: 9, max: 15, each: .03, text: '3% more smelts give double.' },
-    seam: { name: 'Rich seams', lv: 12, max: 15, each: .02, text: '2% more rocks give triple ore.' },
-    pots: { name: 'Finer powder', lv: 15, max: 15, each: .25, text: 'Rites do 25% more damage.' },
+    reach: { name: 'Longer haft', lv: 3, max: 15, each: .07, text: '7% wider swing.' },
+    true: { name: 'Steady hand', lv: 6, max: 15, each: .02, text: '2% more true strikes.' },
+    smelt: { name: 'Hotter crucible', lv: 9, max: 15, each: .03, text: '3% more double ingots.' },
+    seam: { name: 'Rich seams', lv: 12, max: 15, each: .02, text: '2% more triple ore.' },
+    pots: { name: 'Finer powder', lv: 15, max: 15, each: .25, text: '25% more rite damage.' },
     coin: { name: 'Corpse tax', lv: 18, max: 15, each: .10, text: 'Ore sells for 10% more.' },
     might: { name: 'Dead man’s arm', lv: 22, max: 15, each: .12, text: '12% more pick damage.' },
-    haste: { name: 'Fever', lv: 26, max: 15, each: .03, text: 'You swing 3% faster.' },
-    cruel: { name: 'Cruelty', lv: 31, max: 15, each: .10, text: 'True strikes hit 10% harder.' },
-    wing: { name: 'Fed familiars', lv: 36, max: 15, each: .12, text: 'Familiars do 12% more damage.' },
-    pierce: { name: 'Stone-eater', lv: 42, max: 15, each: .02, text: 'Obelisk armor counts for 2% less.' },
+    haste: { name: 'Fever', lv: 26, max: 15, each: .03, text: '3% faster swing.' },
+    cruel: { name: 'Cruelty', lv: 31, max: 15, each: .10, text: '10% harder true strikes.' },
+    wing: { name: 'Fed familiars', lv: 36, max: 15, each: .12, text: 'Familiars hit 12% harder.' },
+    pierce: { name: 'Stone-eater', lv: 42, max: 15, each: .02, text: '2% less obelisk armor.' },
   },
   // charges refill on their own, and survive burial
   rites: {
@@ -43,10 +43,10 @@ const TUNE = {
   familiar: {
     slots: [{ lv: 5 }, { ob: 2, dust: 60 }, { rubies: 250 }],
     up: { // paid in bone dust
-      bite: { name: 'Bite', max: 20, each: .15, base: 4, grow: 1.5, text: 'Each does 15% more damage.' },
-      span: { name: 'Wingspan', max: 12, each: .08, base: 6, grow: 1.6, text: 'Strikes 8% wider.' },
+      bite: { name: 'Bite', max: 20, each: .15, base: 4, grow: 1.5, text: '15% more damage.' },
+      span: { name: 'Wingspan', max: 12, each: .08, base: 6, grow: 1.6, text: '8% wider strikes.' },
       speed: { name: 'Swiftness', max: 12, each: .08, base: 6, grow: 1.6, text: 'Flies 8% faster.' },
-      peck: { name: 'Frenzy', max: 12, each: .08, base: 8, grow: 1.6, text: 'Strikes 8% more often.' },
+      peck: { name: 'Frenzy', max: 12, each: .08, base: 8, grow: 1.6, text: '8% more strikes.' },
     },
     dmg: .35, perSec: 2, reach: .24, move: .9,
     masks: {
@@ -122,10 +122,10 @@ const TUNE = {
   // bought with oath marks, kept forever
   marks: {
     keen: { name: 'Sworn edge', base: 8, grow: 1.16, max: 25, each: .08, text: '8% more pick damage.' },
-    flame: { name: 'Oathfire', base: 6, grow: 1.16, max: 20, each: .15, text: 'Rites do 15% more damage.' },
-    claw: { name: 'Sworn wings', base: 6, grow: 1.16, max: 20, each: .15, text: 'Familiars do 15% more damage.' },
-    breath: { name: 'A longer breath', base: 14, grow: 1.35, max: 10, each: 1, text: 'One more second against every obelisk.' },
-    tomb: { name: 'A kinder grave', base: 10, grow: 1.2, max: 15, each: .06, text: '6% more embers when you are buried.' },
+    flame: { name: 'Oathfire', base: 6, grow: 1.16, max: 20, each: .15, text: '15% more rite damage.' },
+    claw: { name: 'Sworn wings', base: 6, grow: 1.16, max: 20, each: .15, text: 'Familiars hit 15% harder.' },
+    breath: { name: 'A longer breath', base: 14, grow: 1.35, max: 10, each: 1, text: 'One more second a fight.' },
+    tomb: { name: 'A kinder grave', base: 10, grow: 1.2, max: 15, each: .06, text: '6% more embers.' },
     brew: { name: 'Strong brew', base: 6, grow: 1.2, max: 10, each: .10, text: 'Draughts last 10% longer.' },
   },
   // skills: carved with sigils, kept forever, never undone. at: [column 0-2, row]. up: any one of these opens it
@@ -162,11 +162,11 @@ const TUNE = {
   // bought with rubies, kept forever
   forge: {
     fpick: { name: 'Blessed iron', base: 25, grow: 1.35, max: 25, each: .06, ob: 0, text: '6% more pick damage.' },
-    fpot: { name: 'Black powder', base: 20, grow: 1.3, max: 20, each: .4, ob: 1, text: 'Rites do 40% more damage.' },
-    fchain: { name: 'Longer chain', base: 30, grow: 1.4, max: 10, each: 1, ob: 2, text: 'One more fire in every chain.' },
-    fplenty: { name: 'Deeper plenty', base: 40, grow: 1.45, max: 10, each: 1, ob: 3, text: 'Plenty gives one more helping.' },
-    fcask: { name: 'Bigger caskets', base: 35, grow: 1.6, max: 5, each: 1, ob: 1, text: 'One more draught in each casket.' },
-    fbowl: { name: 'Beggar’s luck', base: 40, grow: 1.5, max: 10, each: 30, ob: 2, text: 'The bowl fills 30 seconds sooner.' },
+    fpot: { name: 'Black powder', base: 20, grow: 1.3, max: 20, each: .4, ob: 1, text: '40% more rite damage.' },
+    fchain: { name: 'Longer chain', base: 30, grow: 1.4, max: 10, each: 1, ob: 2, text: 'One more fire a chain.' },
+    fplenty: { name: 'Deeper plenty', base: 40, grow: 1.45, max: 10, each: 1, ob: 3, text: 'One more share of ore.' },
+    fcask: { name: 'Bigger caskets', base: 35, grow: 1.6, max: 5, each: 1, ob: 1, text: 'One more draught each.' },
+    fbowl: { name: 'Beggar’s luck', base: 40, grow: 1.5, max: 10, each: 30, ob: 2, text: 'Bowl fills 30s sooner.' },
   },
 };
 if (typeof module !== 'undefined') module.exports = TUNE;
