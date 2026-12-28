@@ -1,5 +1,10 @@
 # What changed
 
+## Lit buttons, December 28, 2026
+- Every button you can press is lit red with gold letters, and the main one on each screen pulses. Dark means not yet
+- The Fight button only pulses when you can win
+- The line under the title is easier to read
+
 ## Hold for info, December 28, 2026
 - Hold a finger on almost anything to see what it does, with your own numbers. Letting go never presses it
 - The top bar has a dark backing, so it reads clearly over the skull walls

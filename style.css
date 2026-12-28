@@ -111,3 +111,13 @@ i.si{display:block;width:48px;aspect-ratio:1;background:url(art/skill.png?v=683f
 /* ---- hold for help */
 [data-tip],[data-a],#rites button,#tabs button,#left button,#right button,#hud button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 #tip{position:absolute;z-index:40;width:min(320px,calc(100% - 20px));padding:12px 15px 13px;background:var(--iron);box-shadow:inset 3px 3px 0 #fbd06a,inset -3px -3px 0 #936f2c,0 0 0 3px var(--k),0 8px 0 3px #0008;pointer-events:none;text-align:left;text-shadow:2px 2px 0 var(--k)}#tip b{display:block;font:400 25px/1.05 Txt,monospace;color:#fbd06a}#tip small{margin-left:9px;font-size:18px;color:var(--ash)}#tip p{margin:7px 0 0;font-size:19px;line-height:1.2;color:var(--bone)}
+
+/* ---- a lit button can be pressed, a dark one can't. the main one on a screen breathes like an ember. dull: allowed but pointless. calm: lit, no pulse */
+.stone:not(:disabled,.dull){position:relative;isolation:isolate;background:#6e1c1c!important;box-shadow:inset 3px 3px 0 #de6a2c,inset -3px -3px 0 #3a1014,0 0 0 3px var(--k)!important;color:#fbd06a}
+.stone:not(:disabled,.dull,.calm,.pull,.set .stone)::before,.stone:not(:disabled,.dull,.calm,.pull,.set .stone)::after{content:"";position:absolute;pointer-events:none;opacity:0;animation:ember 1.6s steps(8) infinite alternate}
+.stone:not(:disabled,.dull,.calm,.pull,.set .stone)::before{inset:3px;z-index:-1;background:#e8602a;--to:.55}.stone:not(:disabled,.dull,.calm,.pull,.set .stone)::after{inset:-7px;border:4px solid #f29b3c;--to:.9}
+@keyframes ember{to{opacity:var(--to)}}
+.stone:not(:disabled,.dull):active{background:#a8321c!important;color:#fff2b0}.stone:disabled,.stone.dull{color:var(--ash)}
+.tile button:not(:disabled,.on){background:#4a2a26!important;color:#fbd06a}
+#last:not(:empty){margin:4px 0 0!important;padding:3px 12px 5px;background:#0e080cd0;color:var(--bone)!important}
+@media (prefers-reduced-motion:reduce){.stone::before{animation:none!important;opacity:.3!important}.stone::after{animation:none!important;opacity:.7!important}}
