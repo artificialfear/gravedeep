@@ -1,5 +1,8 @@
 # What changed
 
+## Hints, December 28, 2026
+- Hints sit in a box between the buttons instead of running under them
+
 ## The deep, December 28, 2026
 - Floors 37 to 60, eight new ores, each with its own floor
 - Keepers: every third floor of the deep ends with one. It strikes where the finger is. Slide out of the red ring or go numb for two seconds. With no finger down it knocks familiars out of the air

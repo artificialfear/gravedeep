@@ -230,3 +230,6 @@ i.fly{display:block;width:76px;height:68px;background:url(art/fam.png?v=e25909c1
 #depth.kp>i{background:#de4a2c}#depth.kp span{color:#ff8a5a}#lvup h2.lng{font-size:34px!important;line-height:1.05}
 #rites button{flex:0 1 50px;min-width:0}@media(max-width:400px){#rites{gap:7px}}@media(max-width:350px){#rites{gap:5px}}
 @media(max-width:400px){#rites{padding:0 9px}}@media(min-height:661px) and (max-height:800px){.obs .obp{width:120px;height:150px;margin:-4px 0 -8px}}
+/* ---- hints: a box of their own, clear of the buttons on both sides */
+#hint{left:62px;right:62px;width:fit-content;margin:0 auto;padding:9px 14px 11px;font-size:22px;line-height:1.12;text-wrap:balance;z-index:4;background:var(--iron);box-shadow:inset 3px 3px 0 var(--hi),inset -3px -3px 0 var(--lo),0 0 0 3px var(--k);text-shadow:2px 2px 0 var(--k)}
+#hint{top:max(24%,calc(var(--t) + 156px))}
