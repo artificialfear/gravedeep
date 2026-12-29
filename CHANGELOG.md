@@ -1,5 +1,8 @@
 # What changed
 
+## Keeper prizes, December 29, 2026
+- Every keeper win shows the full banner, with the ore too, not only the first
+
 ## Hints, December 28, 2026
 - Hints sit in a box between the buttons instead of running under them
 
