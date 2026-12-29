@@ -234,4 +234,4 @@ i.fly{display:block;width:76px;height:68px;background:url(art/fam.png?v=e25909c1
 #hint{left:62px;right:62px;width:fit-content;margin:0 auto;padding:9px 14px 11px;font-size:22px;line-height:1.12;text-wrap:balance;z-index:4;background:var(--iron);box-shadow:inset 3px 3px 0 var(--hi),inset -3px -3px 0 var(--lo),0 0 0 3px var(--k);text-shadow:2px 2px 0 var(--k)}
 #hint{top:max(24%,calc(var(--t) + 156px))}
 #lvup .haul .ore,#lvup .haul .oi{width:64px;height:64px;display:block;margin:0 auto 2px}
-#lvup .haul .ore,#lvup .haul .oi{margin:-6px auto -10px}
+#lvup .haul .ore,#lvup .haul .oi{margin:-6px auto -4px}
