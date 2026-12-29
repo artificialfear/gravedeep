@@ -1,41 +1,41 @@
 // The rules, with no screen and no sound. Positions are in floor units: x -1..1, y -1.45..1.45
 (function (root) {
   const T = typeof TUNE !== 'undefined' ? TUNE : require('./tune.js'), N = T.ores.length, VER = 1, YH = 1.12;
-  const CK = {}; for (const k of ['pots', 'chains', 'rites', 'trues', 'savage', 'drinks', 'ingots', 'bowls', 'gilded', 'floors', 'hands', 'swift', 'pure', 'spare', 'coin', 'gone', 'grave']) CK[k] = 0; const SK = T.skills.tree, sigilsFor = ob => { let k = 0; for (let i = 0; i < ob; i++) k += T.skills.sigils(i); return k; };
+  const CK = {}; for (const k of ['pots', 'chains', 'rites', 'trues', 'savage', 'drinks', 'ingots', 'bowls', 'gilded', 'floors', 'hands', 'swift', 'pure', 'spare', 'coin', 'gone', 'grave', 'kept', 'dodged']) CK[k] = 0; const SK = T.skills.tree, sigilsFor = ob => { let k = 0; for (let i = 0; i < ob; i++) k += T.skills.sigils(i); return k; };
   const keys = Object.keys, zero = o => Object.fromEntries(keys(o).map(k => [k, 0])), HL = Object.assign({}, T.heirlooms[0].list, T.heirlooms[1].list), HID = keys(HL), tierOf = h => h in T.heirlooms[0].list ? 0 : 1;
   const sum = a => a.reduce((x, y) => x + y, 0);
 
   function fresh() {
     return { v: VER, t: 0, born: 0, lv: 1, xp: 0, coin: 0, rubies: 0, dust: 0, embers: 0, ore: Array(N).fill(0), bar: Array(N).fill(0), temper: zero(T.temper), depth: 1, open: 1, clears: 0, auto: true,
       ob: 0, echo: 0, echoTo: 0, obHp: 0, obWait: 0, rites: Object.fromEntries(keys(T.rites).map(k => [k, { n: k === 'pot' ? 5 : k === 'chain' ? 2 : 0, w: 0, own: !T.rites[k].rubies }])), free: 0,
-      slots: 0, mask: ['bare', 'bare', 'bare', 'bare'], masks: { bare: 1 }, fam: zero(T.familiar.up), relics: zero(T.relics), drink: zero(T.draughts), buff: zero(T.draughts), heir: {}, forge: zero(T.forge), cask: 0, reli: 0, caskN: 0, reliN: 0, caskGot: 0, reliGot: 0, bowl: 0, bowlN: 1, sigils: 0, shards: 0, tree: {}, count: zero(CK), life: { t: 0, rites: 0 }, oaths: {}, marks: 0, mk: zero(T.marks), tens: 0, autoRite: 'pot', buried: 0, best: 1, bestLv: 1, broken: 0, dustGot: 0 };
+      slots: 0, mask: ['bare', 'bare', 'bare', 'bare'], masks: { bare: 1 }, fam: zero(T.familiar.up), relics: zero(T.relics), drink: zero(T.draughts), buff: zero(T.draughts), heir: {}, forge: zero(T.forge), cask: 0, reli: 0, caskN: 0, reliN: 0, caskGot: 0, reliGot: 0, bowl: 0, bowlN: 1, sigils: 0, shards: 0, tree: {}, count: zero(CK), life: { t: 0, rites: 0 }, oaths: {}, marks: 0, mk: zero(T.marks), tens: 0, autoRite: 'pot', buried: 0, kmax: 0, bot: false, best: 1, bestLv: 1, broken: 0, dustGot: 0 };
   }
   // things that only live while the page is open
-  const live = () => ({ rocks: [], next: 0, gild: 0, plenty: 0, mem: 0, cd: 0, chain: [], fams: [], fight: null, plagueT: 0, autoT: 0, id: 0 });
+  const live = () => ({ rocks: [], next: 0, gild: 0, plenty: 0, mem: 0, cd: 0, chain: [], fams: [], fight: null, plagueT: 0, autoT: 0, id: 0, numb: 0, sw: 0, carry: null });
 
   // ---- what each thing is worth
   const tp = (s, k) => s.temper[k] * (T.temper[k].each || 0), rl = (s, k) => s.relics[k] * T.relics[k].each, hr = (s, k) => (s.heir[k] || 0) * HL[k][1], sk = (s, k) => s.tree[k] ? 1 : 0, mk = (s, k) => s.mk[k] * T.marks[k].each, most = (s, k, n) => { if (n > s.count[k]) s.count[k] = n; }, fg = (s, k) => s.forge[k] * T.forge[k].each, on = (s, k) => s.buff[k] > 0;
   const edge = l => (l + 1) * (l + 2) / 2 * Math.pow(1.035, l);
   const held = s => sum(Object.values(s.relics)), hoardX = s => .005 * held(s);
-  const lvX = s => 1 + T.level.each * (s.lv - 1), pickDmg = s => edge(s.temper.edge) * lvX(s) * (1 + tp(s, 'might')) * (1 + rl(s, 'nail')) * (1 + rl(s, 'idol')) * (1 + hr(s, 'hand')) * (1 + hr(s, 'crown')) * (1 + fg(s, 'fpick')) * (1 + .2 * sk(s, 'wake') + .4 * sk(s, 'arm')) * (1 + sk(s, 'hoard') * hoardX(s)) * (1 + sk(s, 'ruin')) * (1 + mk(s, 'keen')) * (on(s, 'broth') ? 2 : 1);
+  const lvX = s => 1 + T.level.each * (s.lv - 1), pickDmg = s => edge(s.temper.edge) * lvX(s) * (1 + tp(s, 'might')) * (1 + rl(s, 'nail')) * (1 + rl(s, 'idol')) * (1 + hr(s, 'hand')) * (1 + hr(s, 'crown')) * (1 + fg(s, 'fpick')) * (1 + .2 * sk(s, 'wake') + .4 * sk(s, 'arm')) * (1 + sk(s, 'hoard') * hoardX(s)) * (1 + sk(s, 'ruin')) * (1 + .1 * sk(s, 'grudge') * s.kmax) * (1 + mk(s, 'keen')) * (on(s, 'broth') ? 2 : 1);
   const rate = s => T.pick.perSec * (1 + tp(s, 'haste')), critC = s => Math.min(1, T.pick.crit + tp(s, 'true') + .05 * sk(s, 'vein') + (on(s, 'eye') ? .25 : 0)), critX = s => T.pick.critX + tp(s, 'cruel') + .3 * sk(s, 'vein'), reach = s => T.pick.reach * (1 + tp(s, 'reach')) * (1 + hr(s, 'ring')) * (1 + .15 * sk(s, 'arm'));
   // one swing's luck: 0 plain, 1 true, 2 savage, 3 to the bone
   const strike = (s, rnd) => { let k = 0, x = 1; if (rnd() < critC(s)) { k = 1; x = critX(s); if (sk(s, 'deep') && rnd() < .15) { k = 2; x *= 3; if (sk(s, 'ruinous') && rnd() < .20) { k = 3; x *= 3; } } } return { k, x }; };
   const riteX = s => (1 + tp(s, 'pots')) * (1 + hr(s, 'ash')) * (1 + fg(s, 'fpot')) * (1 + .25 * sk(s, 'blast')) * (1 + mk(s, 'flame')) * (1 + rl(s, 'idol'));
   const riteDmg = (s, k) => pickDmg(s) * T.rites[k].dmg * riteX(s);
-  const famDmg = s => pickDmg(s) * T.familiar.dmg * (1 + s.fam.bite * T.familiar.up.bite.each) * (1 + tp(s, 'wing')) * (1 + rl(s, 'shackle')) * (1 + hr(s, 'hood')) * (1 + .5 * sk(s, 'flock')) * (1 + mk(s, 'claw')), famRate = s => T.familiar.perSec * (1 + s.fam.peck * .08) * (1 + .2 * sk(s, 'flock')), famReach = s => T.familiar.reach * (1 + s.fam.span * .08), famMove = s => T.familiar.move * (1 + s.fam.speed * .08);
+  const famDmg = s => pickDmg(s) * T.familiar.dmg * (1 + s.fam.bite * T.familiar.up.bite.each) * (1 + tp(s, 'wing')) * (1 + rl(s, 'shackle')) * (1 + hr(s, 'hood')) * (1 + .5 * sk(s, 'flock')) * (1 + .25 * sk(s, 'murder') * Math.max(0, s.slots - 1)) * (1 + mk(s, 'claw')), famRate = s => T.familiar.perSec * (1 + s.fam.peck * .08) * (1 + .2 * sk(s, 'flock')), famReach = s => T.familiar.reach * (1 + s.fam.span * .08), famMove = s => T.familiar.move * (1 + s.fam.speed * .08);
   const price = (s, i) => T.rock.coin * Math.pow(T.rock.coinGrow, i * 2) * (1 + tp(s, 'coin')) * (1 + rl(s, 'coin')) * (1 + hr(s, 'tongue')) * (1 + .2 * sk(s, 'haste'));
-  const rockHp = i => T.rock.hp * Math.pow(T.rock.hpGrow, i * 3), rockXp = i => T.rock.xp * Math.pow(T.rock.xpGrow, i * 3), xpX = s => (1 + rl(s, 'candle')) * (1 + hr(s, 'book')) * (on(s, 'honey') ? 2 : 1);
+  const rockHp = i => T.rock.hp * Math.pow(T.rock.hpGrow, i * 3) * Math.pow(T.rock.deep, Math.max(0, i - T.rock.from)), rockXp = i => T.rock.xp * Math.pow(T.rock.xpGrow, i * 3), xpX = s => (1 + rl(s, 'candle')) * (1 + hr(s, 'book')) * (on(s, 'honey') ? 2 : 1);
   const need = l => Math.floor(T.level.need * Math.pow(T.level.grow, l - 1)), cap = s => T.level.cap + T.level.perObelisk * s.ob, clearsFor = (d, s) => Math.ceil(T.depth.clears(d) * (s && sk(s, 'haste') ? .9 : 1)), region = d => T.regions.findIndex(r => d <= r.to);
   const mixOf = d => { const i = Math.min(N - 1, Math.floor((d - 1) / 3)), p = (d - 1) % 3; return { i, chance: i ? [.25, .6, 1][p] : 1 }; };
-  const gildC = s => T.gild.chance + hr(s, 'lamp'), smeltCost = (i, s) => Math.ceil(T.rock.smelt(i) * (s && sk(s, 'crowd') ? .9 : 1) - 1e-9), gildX = s => sk(s, 'gilt') ? 10 : T.gild.x, floorX = (s, w) => w.gild === 2 ? 50 : w.gild ? gildX(s) : 1, riteCap = (s, k) => T.rites[k].cap + 5 * sk(s, 'store'), bowlBank = s => T.bowl.bank + sk(s, 'full'), heirMax = (s, h) => HL[h][2] + 3 * sk(s, 'loose'), forgeMax = (s, k) => T.forge[k].max + 3 * sk(s, 'loose'), awayMax = s => sk(s, 'awake') ? 24 : T.away.hours, nodes = s => T.depth.nodes + 2 * sk(s, 'crowd');
+  const gildC = s => T.gild.chance + hr(s, 'lamp'), smeltCost = (i, s) => Math.ceil(T.rock.smelt(i) * (s && sk(s, 'crowd') ? .9 : 1) - 1e-9), gildX = s => sk(s, 'gilt') ? 10 : T.gild.x, floorX = (s, w) => w.gild === 2 ? 50 : w.gild ? gildX(s) : 1, riteCap = (s, k) => T.rites[k].cap + 5 * sk(s, 'store'), bowlBank = s => T.bowl.bank + sk(s, 'full'), heirMax = (s, h) => HL[h][2] + 3 * sk(s, 'loose') + (T.keeper.lifts.includes(h) ? T.keeper.heir * s.kmax : 0), forgeMax = (s, k) => T.forge[k].max + 3 * sk(s, 'loose'), awayMax = s => sk(s, 'awake') ? 24 : T.away.hours, nodes = s => T.depth.nodes + 2 * sk(s, 'crowd');
   const canBury = s => s.lv >= T.bury.level, embersNow = s => canBury(s) ? Math.floor(T.bury.base * Math.pow(T.bury.grow, s.lv - T.bury.level) * (1 + hr(s, 'purse')) * (1 + mk(s, 'tomb')) * (1 + T.echo.ember * s.echo)) : 0;
   const obHpOf = n => T.obelisk.hp * Math.pow(T.obelisk.hpGrow, n) * T.obelisk.temper(n) * (1 + Math.min(n, 3) * 1.1), obArm = (s, n = s.ob) => T.obelisk.armour * Math.pow(T.obelisk.armourGrow, n) * T.obelisk.temper(n) * (1 + Math.min(n, 3) * 1.1) * (1 - tp(s, 'pierce')) * (1 + hr(s, 'awl')) * (1 - .15 * sk(s, 'rot')), obX = s => 1 + rl(s, 'tooth'), obWaitOf = s => T.obelisk.wait(s.ob) * (1 + hr(s, 'bell'));
   const refill = s => 1 + hr(s, 'glass') + .1 * sk(s, 'store'), caskNeed = s => T.meter.cask * Math.pow(T.meter.caskGrow, s.caskGot), reliNeed = s => T.meter.reli * Math.pow(T.meter.reliGrow, s.reliGot), bowlWait = s => T.bowl.wait - fg(s, 'fbowl') - 60 * sk(s, 'full');
 
   // ---- costs
   function temperCost(s, k) {
-    const l = s.temper[k]; if (k === 'edge') { const i = Math.min(N - 1, Math.floor(l / 9)), r = l - i * 9; return { i, bars: Math.ceil((2 + r * 1.6) * (i > N - 2 && r > 9 ? Math.pow(1.12, r - 9) : 1)), coin: 0 }; }
+    const l = s.temper[k]; if (k === 'edge') { const E = T.temper.edge, i = l < E.slow ? Math.floor(l / 9) : Math.min(N - 1, Math.floor(E.slow / 9 + (l - E.slow) / E.per)), r = l < E.slow ? l - i * 9 : l - E.slow - (i - E.slow / 9) * E.per; return { i, bars: Math.ceil((2 + r * 1.6) * (i > N - 2 && r > E.per ? Math.pow(1.12, r - E.per) : 1)), coin: 0 }; }
     const o = keys(T.temper).indexOf(k), i = Math.min(N - 1, Math.floor(o * .55 + l / 3.2)); return { i, bars: 3 + l * 2, coin: Math.ceil(12 * Math.pow(1.9, o * .8) * Math.pow(1.34, l)) };
   }
   const shown = (s, k) => Math.max(s.lv, 0) >= T.temper[k].lv;
@@ -92,23 +92,34 @@
   function bowl(s, rnd) { rnd = rnd || Math.random; if (s.bowlN < 1) return null; s.bowlN--; s.count.bowls++; const [a, b] = T.bowl.rubies, r = Math.round(a + rnd() * (b - a)) + s.ob + 3 * sk(s, 'kind'); s.rubies += r; s.caskN++; const rel = rnd() < T.bowl.relic + .1 * sk(s, 'kind'), sh = 1 + (rnd() < .5 ? 1 : 0), sig = shard(s, sh); if (rel) s.reliN++; return { rubies: r, shards: sh, sigils: sig, cask: 1, reli: rel ? 1 : 0 }; }
   function meters(s, d, i, out) { const w = d / rockHp(i); s.cask += w; s.reli += w; if (s.cask >= caskNeed(s)) { s.cask = 0; s.caskGot++; s.caskN++; out.push({ t: 'cask' }); } if (s.reli >= reliNeed(s)) { s.reli = 0; s.reliGot++; s.reliN++; out.push({ t: 'reli' }); } }
 
+  // ---- keepers: every third floor of the deep ends with one. floors done, it stands in the way until it is beaten, once a life
+  const keeperOf = d => d > T.keeper.from && d % 3 === 0 ? (d - T.keeper.from) / 3 : 0, keeperHp = d => rockHp(mixOf(d).i) * T.keeper.hp, topped = s => s.open >= T.depth.max && s.bot, barred = s => s.depth === s.open && !s.bot && keeperOf(s.open) > 0 && s.clears >= clearsFor(s.open, s);
+  function keeping(s, w, q, dt, hand, out) {
+    const K_ = T.keeper; if (q.aim) { q.aim.at -= dt; if (q.aim.at > 0) return; const a = q.aim, on_ = hand && Math.hypot(hand.x - a.x, hand.y - a.y) < K_.r; q.aim = null; q.wait = K_.wait; if (on_) { w.numb = K_.numb * (sk(s, 'salt') ? .5 : 1); w.cd = 0; } else if (a.hand) s.count.dodged++; else for (const f of w.fams) if (Math.hypot(f.x - a.x, f.y - a.y) < K_.r + .2) f.out = K_.down; out.push({ t: 'slam', x: a.x, y: a.y, hit: !!on_, miss: a.hand && !on_ }); return; }
+    q.wait -= dt; if (q.wait <= 0) { q.aim = { x: hand ? hand.x : q.x, y: hand ? hand.y : q.y, hand: !!hand, at: K_.warn, of: K_.warn }; out.push({ t: 'aim' }); }
+  }
+
   // ---- the floor
   function spawn(s, w, rnd) {
-    const m = mixOf(s.depth); w.rocks = []; w.plenty = 1; w.mem = 1; w.gild = sk(s, 'hallow') && rnd() < .01 ? 2 : rnd() < gildC(s) ? 1 : 0;
+    const m = mixOf(s.depth), had = [w.plenty, w.mem]; w.rocks = []; w.plenty = 1; w.mem = 1; w.gild = 0; if (sk(s, 'linger') && !w.carry && (had[0] > 1 || had[1] > 1)) { w.carry = had; [w.plenty, w.mem] = had; } else w.carry = null;
+    if (barred(s)) { const h = keeperHp(s.depth); w.rocks.push({ id: ++w.id, x: 0, y: .12, i: m.i, hp: h, max: h, flip: 1, rich: 1, born: 0, boss: keeperOf(s.depth), wait: 4, aim: null }); return; }
+    w.gild = sk(s, 'hallow') && rnd() < .01 ? 2 : rnd() < gildC(s) ? 1 : 0;
     for (let q = 0; q < nodes(s); q++) { let x, y, tries = 0; do { x = -.70 + rnd() * 1.38; y = -YH + rnd() * 2 * YH; } while (tries++ < 40 && w.rocks.some(r => Math.hypot(r.x - x, r.y - y) < .33)); const i = rnd() < m.chance ? m.i : m.i - 1, h = rockHp(i); w.rocks.push({ id: ++w.id, x, y, i, hp: h, max: h, flip: rnd() < .5 ? -1 : 1, rich: rnd() < tp(s, 'seam') ? 3 : 1, born: 0 }); }
   }
   // the ores a floor holds, the more common first
   const oresAt = d => { const m = mixOf(d); return m.chance >= 1 ? [m.i] : m.chance >= .5 ? [m.i, m.i - 1] : [m.i - 1, m.i]; };
   // the floor to go back to when the next pick upgrade needs ore this floor no longer has, or 0
   const backTo = s => { const c = temperCost(s, 'edge'), m = mixOf(s.depth); return s.temper.edge < T.temper.edge.max && c.i < (m.chance < 1 ? m.i - 1 : m.i) && s.bar[c.i] + Math.floor(s.ore[c.i] / smeltCost(c.i, s)) < c.bars ? c.i * 3 + 3 : 0; };
-  function go(s, w, d) { if (d < 1 || d > s.open) return false; s.depth = d; s.clears = d < s.open ? clearsFor(d, s) : s.clears; w.rocks = []; w.next = .2; w.chain = []; return true; }
+  function go(s, w, d) { if (d < 1 || d > s.open) return false; s.depth = d; w.rocks = []; w.next = .2; w.chain = []; return true; }
   function gainXp(s, x, out) { if (s.lv >= cap(s)) { s.xp = 0; return; } s.xp += x; while (s.xp >= need(s.lv) && s.lv < cap(s)) { s.xp -= need(s.lv); s.lv++; const a = keys(T.temper).find(k => T.temper[k].lv === s.lv && s.lv > 1); out.push({ t: 'level', lv: s.lv, temper: a, fam: s.lv === T.familiar.slots[0].lv && !s.slots }); if (s.lv % T.level.ten === 0) s.caskN++; s.bestLv = Math.max(s.bestLv, s.lv); } if (s.lv >= cap(s)) s.xp = 0; }
-  function payout(s, w, r, out, by) { const n = r.rich * floorX(s, w) * w.plenty * (on(s, 'tithe') ? 2 : 1); s.ore[r.i] += n; s.broken++; const xp = rockXp(r.i) * xpX(s) * w.mem; gainXp(s, xp, out); let c = 0; const mi = worn(s, 'miser'); if (mi) { c = price(s, r.i) * n * .15 * mi; s.coin += c; } out.push({ t: 'break', r, n, by, coin: c }); }
-  function hurt(s, w, r, d, out, by, crit) { if (r.hp <= 0) return; meters(s, Math.min(d, r.hp), r.i, out); r.hp -= d; out.push({ t: 'hit', r, d, crit, by }); if (r.hp <= 0) payout(s, w, r, out, by); }
+  function payout(s, w, r, out, by) {
+    if (r.boss) { const k = r.boss, first = k > s.kmax, n = T.keeper.ore * (on(s, 'tithe') ? 2 : 1), ru = first ? T.keeper.rubies(k) : T.keeper.again(k); s.count.kept++; if (first) { s.kmax = k; s.reliN += 2; } s.ore[r.i] += n; s.broken++; s.rubies += ru; s.caskN++; w.numb = 0; gainXp(s, rockXp(r.i) * xpX(s) * T.keeper.hp, out); out.push({ t: 'kept', k, first, r, n, rubies: ru, reli: first ? 2 : 0 }); return; }
+    const n = r.rich * floorX(s, w) * w.plenty * (on(s, 'tithe') ? 2 : 1); s.ore[r.i] += n; s.broken++; const xp = rockXp(r.i) * xpX(s) * w.mem; gainXp(s, xp, out); let c = 0; const mi = worn(s, 'miser'); if (mi) { c = price(s, r.i) * n * .15 * mi; s.coin += c; } out.push({ t: 'break', r, n, by, coin: c }); }
+  function hurt(s, w, r, d, out, by, crit) { if (r.hp <= 0) return; if (r.boss && sk(s, 'salt')) d *= 1.5; meters(s, Math.min(d, r.hp), r.i, out); r.hp -= d; { const h = r.boss ? 0 : worn(s, 'hangman'); if (h && r.hp > 0 && r.hp <= r.max * h * T.familiar.masks.hangman.each) r.hp = 0; } out.push({ t: 'hit', r, d, crit, by }); if (r.hp <= 0) payout(s, w, r, out, by); }
   function perform(s, w, k, out, freebie, mask) {
     const q = s.rites[k]; if (!q.own || w.fight) return false; if (!freebie) { if (q.n < 1) return false; if (s.free > 0 && k !== 'echo') s.free--; else if (!(sk(s, 'twin') && Math.random() < .15)) q.n--; }
     s.count.rites++; if (k === 'pot') s.count.pots++; if (k === 'chain') s.count.chains++; if (!freebie && !mask) s.life.rites++; out.push({ t: 'rite', k }); const R = T.rites[k];
-    if (k === 'pot') w.chain.push({ k: 'pot', at: .28 }); else if (k === 'chain') for (let j = 0; j < 5 + s.forge.fchain; j++) w.chain.push({ k: 'chain', at: .28 + j * .5 });
+    if (k === 'pot' || k === 'worms') w.chain.push({ k, at: .28 }); else if (k === 'chain') for (let j = 0; j < 5 + s.forge.fchain; j++) w.chain.push({ k: 'chain', at: .28 + j * .5 });
     else if (k === 'plenty') w.plenty += 1 + s.forge.fplenty; else if (k === 'memory') w.mem += 2; else if (k === 'echo') s.free += 2;
     else if (k === 'jar') { const o = keys(T.rites).filter(x => x !== 'jar' && s.rites[x].own); for (let j = 0; j < 3; j++) { const x = o[Math.floor(Math.random() * o.length)]; s.rites[x].n = Math.min(riteCap(s, x), s.rites[x].n + 1); } }
     return true;
@@ -122,40 +133,42 @@
     if (s.bowlN < bowlBank(s)) { s.bowl += dt; if (s.bowl >= bowlWait(s)) { s.bowl = 0; s.bowlN++; out.push({ t: 'bowl' }); } }
     w.cd = Math.max(w.cd - dt, hand ? -.1 : 0);
     if (w.fight) { // the obelisk: thirty seconds, pick only
-      const f = w.fight; f.t -= dt; const arm = obArm(s, f.n); while (hand && w.cd <= 0 && f.t > 0 && s.obHp > 0) { w.cd += 1 / rate(s); const b = Math.max(0, pickDmg(s) * obX(s) - arm), c = strike(s, rnd), d = b * c.x; if (b > 0 && c.k) { s.count.trues++; if (c.k > 1) s.count.savage++; } s.obHp -= d; f.did += d; out.push({ t: 'obhit', d, crit: b > 0 ? c.k : 0 }); }
+      const f = w.fight; f.t -= dt; const arm = obArm(s, f.n); while (hand && w.cd <= 0 && f.t > 0 && s.obHp > 0) { w.cd += again(s, w) ? 0 : 1 / rate(s); const b = Math.max(0, pickDmg(s) * obX(s) - arm), c = strike(s, rnd), d = b * c.x; if (b > 0 && c.k) { s.count.trues++; if (c.k > 1) s.count.savage++; } s.obHp -= d; f.did += d; out.push({ t: 'obhit', d, crit: b > 0 ? c.k : 0 }); }
       if (f.echo && (s.obHp <= 0 || f.t <= 0)) { const win = s.obHp <= 0, max = obHpOf(f.n); s.obHp = 0; w.fight = null; if (!win) { out.push({ t: 'obend', did: f.did, max, echo: true }); return out; } s.echo++; const g = echoPay(s.echo); s.rubies += g.rubies; s.caskN += g.cask; out.push({ t: 'obdown', n: s.echo, echo: true, ...g }); return out; }
       if (s.obHp <= 0) { const sg = T.skills.sigils(s.ob); s.sigils += sg; s.ob++; s.obHp = 0; s.obWait = 0; const r = T.obelisk.rubies(s.ob); s.rubies += r; s.reliN += 2; s.caskN += 2; most(s, 'spare', f.t); w.fight = null; out.push({ t: 'obdown', n: s.ob, rubies: r, sigils: sg }); } else if (f.t <= 0) { s.obHp = 0; s.obWait = obWaitOf(s); w.fight = null; out.push({ t: 'obend', did: f.did, max: obHpOf(f.n) }); }
       return out;
     }
     if (w.next > 0) { w.next -= dt; if (w.next <= 0) { spawn(s, w, rnd); out.push({ t: 'floor', gild: w.gild }); } return out; }
     if (!w.rocks.length) { w.next = .01; return out; }
-    const near = (x, y, r) => w.rocks.filter(o => o.hp > 0 && Math.hypot(o.x - x, o.y - y) < r + .10);
-    while (hand && w.cd <= 0) { w.cd += 1 / rate(s); const c_ = strike(s, rnd), c = c_.k, d = pickDmg(s) * c_.x, L = near(hand.x, hand.y, reach(s)); if (c && L.length) { s.count.trues++; if (c > 1) s.count.savage++; } out.push({ t: 'swing', crit: c, n: L.length }); for (const r of L) hurt(s, w, r, d, out, 'pick', c); }
-    for (const c of w.chain) { c.at -= dt; if (c.at <= 0) { const d = riteDmg(s, c.k), L = w.rocks.filter(r => r.hp > 0); out.push({ t: 'boom', k: c.k }); if (sk(s, 'blood') && rnd() < .05) { s.rubies++; out.push({ t: 'ruby' }); } for (const r of L) hurt(s, w, r, d, out, 'rite'); } } w.chain = w.chain.filter(c => c.at > 0);
+    const near = (x, y, r) => w.rocks.filter(o => o.hp > 0 && Math.hypot(o.x - x, o.y - y) < r + (o.boss ? .34 : .10));
+    w.numb = Math.max(0, w.numb - dt); { const q = w.rocks[0]; if (q.boss && q.hp > 0) keeping(s, w, q, dt, hand, out); } while (hand && w.cd <= 0 && !w.numb) { w.cd += again(s, w) ? 0 : 1 / rate(s); const c_ = strike(s, rnd), c = c_.k, d = pickDmg(s) * c_.x, L = near(hand.x, hand.y, reach(s)); if (c && L.length) { s.count.trues++; if (c > 1) s.count.savage++; } out.push({ t: 'swing', crit: c, n: L.length }); for (const r of L) hurt(s, w, r, d, out, 'pick', c); }
+    for (const c of w.chain) { c.at -= dt; if (c.at <= 0) { const eat = T.rites[c.k].eat, d = eat ? 0 : riteDmg(s, c.k), L = w.rocks.filter(r => r.hp > 0); out.push({ t: 'boom', k: c.k }); if (!eat && sk(s, 'blood') && rnd() < .05) { s.rubies++; out.push({ t: 'ruby' }); } for (const r of L) hurt(s, w, r, eat ? r.hp * (r.boss ? T.rites[c.k].eatK : eat) : d, out, 'rite'); } } w.chain = w.chain.filter(c => c.at > 0);
     while (w.fams.length < s.slots) w.fams.push({ x: -.6 + .6 * w.fams.length, y: -.8, cd: rnd(), to: 0, face: 1 }); w.fams.length = s.slots;
     w.fams.forEach((f, j) => {
       let r = w.rocks.find(o => o.id === f.to && o.hp > 0); if (!r) { const taken = w.fams.map(o => o.to), L = w.rocks.filter(o => o.hp > 0).sort((a, b) => Math.hypot(a.x - f.x, a.y - f.y) + (taken.includes(a.id) ? 1 : 0) - Math.hypot(b.x - f.x, b.y - f.y) - (taken.includes(b.id) ? 1 : 0)); r = L[0]; f.to = r ? r.id : 0; }
-      f.cd -= dt; if (!r) return; const dx = r.x - f.x, dy = r.y + .16 - f.y, D = Math.hypot(dx, dy), m = famMove(s) * dt; if (Math.abs(dx) > .03) f.face = dx > 0 ? 1 : -1; if (D > m) { f.x += dx / D * m; f.y += dy / D * m; } else { f.x = r.x; f.y = r.y + .16; }
+      if (f.out > 0) { f.out -= dt; return; } f.cd -= dt; if (!r) return; const ax = r.boss ? r.x + [-.34, .34, -.2, .2][j] : r.x, ay = r.boss ? r.y + [.12, .12, -.2, -.2][j] : r.y + .16, dx = ax - f.x, dy = ay - f.y, D = Math.hypot(dx, dy), m = famMove(s) * dt; if (Math.abs(dx) > .03) f.face = dx > 0 ? 1 : -1; if (D > m) { f.x += dx / D * m; f.y += dy / D * m; } else { f.x = ax; f.y = ay; }
       if (D < famReach(s) && f.cd <= 0) { f.cd = 1 / famRate(s); out.push({ t: 'peck', j, x: r.x, y: r.y }); const d = famDmg(s); for (const o of near(r.x, r.y, famReach(s) * .7)) hurt(s, w, o, d, out, 'fam'); }
     });
     if (sk(s, 'auto') && s.autoRite) { w.autoT += dt; const q = s.rites[s.autoRite]; if (w.autoT >= 1.5 && !w.chain.length && w.rocks.some(r => r.hp > 0) && q && q.own && (q.n >= 1 || s.free > 0)) { w.autoT = 0; perform(s, w, s.autoRite, out); } }
     const py = worn(s, 'pyre'), pl = worn(s, 'plague'); if (py && s.rites.pot.n >= riteCap(s, 'pot')) for (let j = 0; j < py; j++) perform(s, w, 'pot', out, j > 0, true);
     if (pl) { w.plagueT += dt * pl; if (w.plagueT >= 40) { w.plagueT = 0; const L = keys(T.rites).filter(k => s.rites[k].own); perform(s, w, L[Math.floor(rnd() * L.length)], out, true); } }
-    if (w.rocks.every(r => r.hp <= 0)) {
+    if (w.rocks.every(r => r.hp <= 0)) { const won = !!w.rocks[0].boss;
       w.next = T.depth.next; w.chain = w.chain.slice(); s.count.floors++; if (w.gild) s.count.gilded++; w.streak = w.touch ? 0 : (w.streak || 0) + 1; w.touch = false; most(s, 'hands', w.streak); out.push({ t: 'clear' });
-      if (s.depth === s.open) { s.clears++; if (s.clears >= clearsFor(s.depth, s) && s.open < T.depth.max) { s.open++; if (s.life.t <= T.oaths.swift) most(s, 'swift', s.open); if (!s.life.rites) most(s, 'pure', s.open); const first = s.open > s.best; s.best = Math.max(s.best, s.open); out.push({ t: 'open', d: s.open, first }); s.clears = 0; if (s.auto) s.depth = s.open; else s.clears = 0; } }
+      if (s.depth === s.open) { if (!won) s.clears++; if (won && s.open >= T.depth.max) s.bot = true; else if (s.clears >= clearsFor(s.depth, s) && s.open < T.depth.max && (won || !keeperOf(s.open))) { s.open++; if (s.life.t <= T.oaths.swift) most(s, 'swift', s.open); if (!s.life.rites) most(s, 'pure', s.open); const first = s.open > s.best; s.best = Math.max(s.best, s.open); out.push({ t: 'open', d: s.open, first }); s.clears = 0; if (s.auto) s.depth = s.open; else s.clears = 0; } }
     }
     return out;
   }
+  // the second hand: every fourth swing is followed at once by another
+  const again = (s, w) => sk(s, 'second') && ++w.sw % 5 === 4;
   const obSecs = s => T.obelisk.secs + mk(s, 'breath');
   // about what a full fight does, holding the whole time
-  const deep = s => 1 + (sk(s, 'deep') ? .15 * (sk(s, 'ruinous') ? 3 * 1.4 - 1 : 2) : 0), fightDmg = (s, n = s.ob) => Math.max(0, pickDmg(s) * obX(s) - obArm(s, n)) * Math.floor(rate(s) * obSecs(s)) * (1 + critC(s) * (critX(s) * deep(s) - 1));
+  const deep = s => 1 + (sk(s, 'deep') ? .15 * (sk(s, 'ruinous') ? 3 * 1.4 - 1 : 2) : 0), fightDmg = (s, n = s.ob) => Math.max(0, pickDmg(s) * obX(s) - obArm(s, n)) * Math.floor(rate(s) * obSecs(s) * (sk(s, 'second') ? 1.25 : 1)) * (1 + critC(s) * (critX(s) * deep(s) - 1));
   // echoes: what you beat in earlier lives comes back after a burial, weakest first, each once a life, for a little
   const echoes = s => Math.max(0, s.echoTo - s.echo), echoPay = n => ({ rubies: Math.round(T.obelisk.rubies(n) * T.echo.rubies), cask: n % T.echo.cask ? 0 : 1 });
   function fight(s, w, echo) { if (w.fight || (echo ? !echoes(s) : s.obWait > 0)) return false; const n = echo ? s.echo : s.ob; s.obHp = obHpOf(n); w.fight = { t: obSecs(s), did: 0, n, echo: !!echo }; w.chain = []; w.cd = .3; return true; }
 
   function bury(s, w) {
-    if (!canBury(s) || w && w.fight) return 0; const e = embersNow(s); s.embers += e; most(s, 'grave', e); s.buried++; s.echo = 0; s.echoTo = s.ob; s.life = { t: 0, rites: 0 }; s.lv = 1; s.xp = 0; s.coin = 0; s.dustGot = 0; s.ore.fill(0); s.bar.fill(0); s.temper = zero(T.temper); s.depth = s.open = 1; s.clears = 0; if (sk(s, 'shallow')) { s.temper.edge = 9; s.depth = s.open = 4; } if (w) { w.rocks = []; w.next = .3; w.chain = []; } return e;
+    if (!canBury(s) || w && w.fight) return 0; const e = embersNow(s); s.embers += e; most(s, 'grave', e); s.buried++; s.echo = 0; s.echoTo = s.ob; s.life = { t: 0, rites: 0 }; s.lv = 1; s.xp = 0; s.coin = 0; s.dustGot = 0; s.ore.fill(0); s.bar.fill(0); s.temper = zero(T.temper); s.depth = s.open = 1; s.clears = 0; s.bot = false; if (sk(s, 'shallow')) { s.temper.edge = 9; s.depth = s.open = 4; } if (sk(s, 'pit')) { s.temper.edge = 36; s.depth = s.open = 13; } if (w) { w.rocks = []; w.next = .3; w.chain = []; } return e;
   }
 
   // ---- while you were away: familiars alone, on the floor you left them
@@ -169,9 +182,9 @@
     let left = Math.min(sec, awayMax(s) * 3600) * (sk(s, 'awake') ? 1 : T.away.rate), n = 0; const home = s.depth; let dig = s.auto && s.depth === s.open;
     if (s.auto && one(home) > T.away.slow) { let d = home; while (d > 1 && one(d) > T.away.slow) d--; s.depth = got.at = d; dig = false; } // too hard for them: they go where they can work
     for (let go_ = true; go_;) {
-      const d = s.depth, m = mixOf(d), top = dig && d === s.open && s.open < T.depth.max, need_ = top ? Math.max(1, clearsFor(d, s) - s.clears) : Infinity, k = Math.min(Math.floor(left / one(d)), need_), r = k * nodes(s); left -= k * one(d); got.floors += k; n += r; add(m.i, r * m.chance * g); if (m.i) add(m.i - 1, r * (1 - m.chance) * g);
+      const d = s.depth, m = mixOf(d), top = dig && d === s.open && !topped(s), need_ = top ? Math.max(1, clearsFor(d, s) - s.clears) : Infinity, k = Math.min(Math.floor(left / one(d)), need_), r = k * nodes(s); left -= k * one(d); got.floors += k; n += r; add(m.i, r * m.chance * g); if (m.i) add(m.i - 1, r * (1 - m.chance) * g);
       gainXp(s, r * rockXp(m.i) * m.chance * (1 + rl(s, 'candle')) * (1 + hr(s, 'book')), out); go_ = k === need_; if (top) s.clears += k;
-      if (go_) { s.open++; s.clears = 0; if (s.open > s.best) { s.best = s.open; if (mixOf(s.open).i !== mixOf(s.open - 1).i) got.first.push(mixOf(s.open).i); } got.to = s.open; if (one(s.open) <= T.away.slow) s.depth = s.open; }
+      if (go_ && keeperOf(s.open)) { got.barred = keeperOf(s.open); dig = false; } else if (go_) { s.open++; s.clears = 0; if (s.open > s.best) { s.best = s.open; if (mixOf(s.open).i !== mixOf(s.open - 1).i) got.first.push(mixOf(s.open).i); } got.to = s.open; if (one(s.open) <= T.away.slow) s.depth = s.open; }
     }
     if (got.at) s.depth = home; else if (dig) s.depth = s.open; s.count.floors += got.floors; got.levels = s.lv - got.lv0; got.casks = Math.min(20, Math.floor(sec / 3600 * .5)); got.relics = Math.min(8, Math.floor(sec / 3600 * .2)); s.caskN += got.casks; s.reliN += got.relics; s.broken += n; return got;
   }
@@ -181,7 +194,7 @@
   function load(o) {
     if (!o || typeof o !== 'object' || !(o.v >= 1) || o.v > VER) return null; const s = fresh(), int = (x, d, lo, hi) => Math.floor(num(x, d, lo, hi));
     for (const k of ['t', 'born', 'xp', 'coin', 'rubies', 'dust', 'embers', 'obHp', 'obWait', 'cask', 'reli', 'caskN', 'reliN', 'caskGot', 'reliGot', 'bowl', 'buried', 'broken', 'dustGot', 'clears', 'free']) s[k] = num(o[k], s[k], 0, 1e300);
-    s.ob = int(o.ob, 0, 0, 500); s.echoTo = int(o.echoTo, s.buried ? s.ob : 0, 0, s.ob); s.echo = int(o.echo, 0, 0, s.echoTo); s.sigils = int(o.sigils, sigilsFor(s.ob), 0, 1e9); s.shards = int(o.shards, 0, 0, 9); for (const k in SK) if (o.tree && o.tree[k]) s.tree[k] = 1; s.autoRite = T.rites[o.autoRite] ? o.autoRite : o.autoRite === null ? null : 'pot'; s.bowlN = int(o.bowlN, 1, 0, bowlBank(s)); s.lv = int(o.lv, 1, 1, cap(s)); s.bestLv = Math.max(s.lv, int(o.bestLv, 1, 1, 1e5)); s.open = int(o.open, 1, 1, T.depth.max); s.depth = int(o.depth, 1, 1, s.open); s.best = Math.max(s.open, int(o.best, 1, 1, T.depth.max)); s.auto = o.auto !== false; s.slots = int(o.slots, 0, 0, 3 + sk(s, 'mouth')); s.obHp = 0;
+    s.ob = int(o.ob, 0, 0, 500); s.echoTo = int(o.echoTo, s.buried ? s.ob : 0, 0, s.ob); s.echo = int(o.echo, 0, 0, s.echoTo); s.sigils = int(o.sigils, sigilsFor(s.ob), 0, 1e9); s.shards = int(o.shards, 0, 0, 9); for (const k in SK) if (o.tree && o.tree[k]) s.tree[k] = 1; s.autoRite = T.rites[o.autoRite] ? o.autoRite : o.autoRite === null ? null : 'pot'; s.bowlN = int(o.bowlN, 1, 0, bowlBank(s)); s.lv = int(o.lv, 1, 1, cap(s)); s.bestLv = Math.max(s.lv, int(o.bestLv, 1, 1, 1e5)); s.open = int(o.open, 1, 1, T.depth.max); s.depth = int(o.depth, 1, 1, s.open); s.best = Math.max(s.open, int(o.best, 1, 1, T.depth.max)); s.auto = o.auto !== false; s.kmax = int(o.kmax, 0, 0, T.keeper.names.length); s.bot = !!o.bot && s.open >= T.depth.max; s.slots = int(o.slots, 0, 0, 3 + sk(s, 'mouth')); s.obHp = 0;
     for (const k of ['ore', 'bar']) if (Array.isArray(o[k])) for (let i = 0; i < N; i++) s[k][i] = num(o[k][i], 0, 0, 1e300);
     const take = (k, src, max) => { for (const q in s[k]) s[k][q] = int(o[k] && o[k][q], 0, 0, max ? max(q) : 1e9); }; take('temper', 0, q => T.temper[q].max); take('fam', 0, q => T.familiar.up[q].max); take('forge', 0, q => forgeMax(s, q)); take('relics'); take('drink'); take('mk', 0, q => T.marks[q].max); s.marks = int(o.marks, 0, 0, 1e9); s.tens = int(o.tens, 0, 0, 1e4); for (const q in CK) s.count[q] = num(o.count && o.count[q], 0, 0, 1e300); for (const q of OA) if (o.oaths && o.oaths[q[0]]) s.oaths[q[0]] = 1; s.life = o.life ? { t: num(o.life.t, 1e9, 0, 1e12), rites: int(o.life.rites, 1, 0, 1e9) } : { t: 1e9, rites: 1 }; for (const q in s.buff) s.buff[q] = num(o.buff && o.buff[q], 0, 0, 1e7);
     for (const h of HID) if (o.heir && o.heir[h] > 0) s.heir[h] = int(o.heir[h], 1, 1, heirMax(s, h)); for (const m in T.familiar.masks) if (o.masks && o.masks[m]) s.masks[m] = 1; if (Array.isArray(o.mask)) for (let i = 0; i < 4; i++) if (s.masks[o.mask[i]] && T.familiar.masks[o.mask[i]]) s.mask[i] = o.mask[i];
@@ -193,6 +206,6 @@
   const UU = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc'];
   function fmt(x) { if (x < 1000) return x < 10 && x % 1 > .05 && x % 1 < .95 ? x.toFixed(1) : String(Math.floor(x + 1e-6)); let e = Math.floor(Math.log10(x) / 3 + 1e-9), m = x / Math.pow(10, e * 3); if (m >= 999.5) { m /= 1000; e++; } return e < UU.length ? (m < 10 ? m.toFixed(2) : m < 100 ? m.toFixed(1) : m.toFixed(0)) + UU[e] : x.toExponential(2).replace('e+', 'e'); }
 
-  root.Core = { temperAll, temperCan, held, hoardX, echoes, echoPay, wear, doff, buyMask, worn, lvX, OA, tally, oathsOpen, oathDone, keep, mark, markCost, obSecs, refill, SK, sk, carve, skillOpen, buySigil, shard, sigilsFor, strike, riteCap, bowlBank, heirMax, forgeMax, awayMax, slotNext, slotOk, floorX, T, N, HL, HID, tierOf, fresh, live, step, fight, bury, away, go, backTo, oresAt, spawn, perform, temper, temperCost, shown, smelt, sell, smeltCost, price, grind, dustPrice, famCost, famUp, famSlot, mask, forge, forgeCost, learn, unearth, heir, heirNew, heirUp, tierOwned, openReli, openCask, drink, bowl, bowlWait, load, pack, unpack, fmt, need, cap, clearsFor, region, mixOf, canBury, embersNow, obHpOf, fightDmg, obArm, obX, pickDmg, rate, critC, critX, reach, riteDmg, famDmg, famRate, rockHp, caskNeed, reliNeed, gildC, hr, rl, YH };
+  root.Core = { keeperOf, keeperHp, barred, topped, temperAll, temperCan, held, hoardX, echoes, echoPay, wear, doff, buyMask, worn, lvX, OA, tally, oathsOpen, oathDone, keep, mark, markCost, obSecs, refill, SK, sk, carve, skillOpen, buySigil, shard, sigilsFor, strike, riteCap, bowlBank, heirMax, forgeMax, awayMax, slotNext, slotOk, floorX, T, N, HL, HID, tierOf, fresh, live, step, fight, bury, away, go, backTo, oresAt, spawn, perform, temper, temperCost, shown, smelt, sell, smeltCost, price, grind, dustPrice, famCost, famUp, famSlot, mask, forge, forgeCost, learn, unearth, heir, heirNew, heirUp, tierOwned, openReli, openCask, drink, bowl, bowlWait, load, pack, unpack, fmt, need, cap, clearsFor, region, mixOf, canBury, embersNow, obHpOf, fightDmg, obArm, obX, pickDmg, rate, critC, critX, reach, riteDmg, famDmg, famRate, rockHp, caskNeed, reliNeed, gildC, hr, rl, YH };
   if (typeof module !== 'undefined') module.exports = root.Core;
 })(typeof window !== 'undefined' ? window : globalThis);

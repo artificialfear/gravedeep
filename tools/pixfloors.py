@@ -123,3 +123,111 @@ bones(a,14,30,190,80,450,BONE*[.8,.88,.6]);a[:54]=R[0]
 for y in range(-4,50,9):
     for x in range(-6+(y//9%2)*6,W,12):stamp(a,SK,x,y,skpal(BONE*[.46,.54,.32],hx('8ab81e')[0] if r.random()<.16 else K_))
 lv[:,:22]=-1;lv[:,-22:]=-1;foot(a,R*.8);save(a,'floor11');glow(lv,'f2ffb0','glow11',2)
+# ---- the deep
+def disc(a,x,y,R_,c):
+    m=np.hypot(bx-x,by-y)<R_;a[m]=hx(c)[0];return m
+def seg(a,x0,y0,x1,y1,c,w=.6,dash=0):
+    n=int(max(abs(x1-x0),abs(y1-y0)))+1
+    for i in range(n):
+        if dash and i%dash>=dash//2:continue
+        X,Y=int(round(x0+(x1-x0)*i/n)),int(round(y0+(y1-y0)*i/n))
+        if 0<=X<W and 0<=Y<H:a[Y,X]=hx(c)[0] if isinstance(c,str) else c
+# 12 drownstone: the choir's nave, knee deep
+r=seed(212);R=hx('050f12 0c2125 14323a 1d454e 2a5b64 3f7780');a=stones(H,W,23,R,.45)[0];pools(a,hx('06303a 0a4752 10606a'),'9af4ee',.50,64);skulls(a,[(26,170),(176,112),(150,300),(40,372),(182,410)],[.55,.80,.80],'0e080c')
+for x,y in((70,130),(150,205),(60,290),(140,380),(96,440)): # rings on the water
+    for q,c in((5,'2f98a0'),(10,'1b7882'),(16,'125f69')):
+        d=np.hypot(bx-x,(by-y)*1.9);m=(abs(d-q)<.75)&((bx//3+by)%3>0);a[m]=hx(c)[0]
+bones(a,8,10,200,90,440,BONE*[.75,.95,.95]);wall(a,R*.85,17,.62)
+for x in r.integers(3,W-3,22):
+    h=int(r.integers(14,50));a[3:3+h,x]=hx('2f98a0')[0];a[3+h:5+h,x]=hx('b0fff8')[0]
+save(a,'floor12')
+# 13 choirglass: tiles under fallen windows
+r=seed(113);R=hx('0d0812 1c1324 291c34 382746 4b365c 644a78');a=plates(R,22,22,riv=False);GC=hx('c4489c 8a4ad8 3a78d0 d8a03c e070b8 5a2c98')
+id_,D=cells(H,W,11,1.);e=D[...,1]-D[...,0];n=vn(H,W,44,3);n[:80]=0;m=n>.60;col=GC[r.integers(0,6,id_.max()+1)][id_]*(.45+.45*r.random(id_.max()+1)[id_])[...,None];keep=r.random(id_.max()+1)[id_]<.80;g_=m&keep;edge(a,g_);a[g_]=col[g_];a[g_&(e<1.2)]=K_;hi=g_&(e>=1.2)&(e<2.4)&(np.roll(e,1,0)<1.2);a[hi]=np.clip(a[hi]*1.7+.12,0,1);gm=g_&(e>4)&(r.random(id_.max()+1)[id_]<.35)
+bones(a,8,10,200,90,440);a[:60]=stones(60,W,15,R*.8,.25,.62,1.2)[0];gw=np.zeros((H,W),bool)
+for x0 in range(8,W-20,34): # lancet windows
+    for y in range(6,48):
+        h=min(10,int(3.2*(y-5)**.5));
+        for x in range(10-h,10+h+1):
+            ed=abs(x-10)>=h-1 or y>45;ld=(x==10)or(y%11==0);a[y,x0+x]=K_ if ed or ld else GC[(x//5+y//11+x0)%6]*(.62+.25*((x+y)%7<2))
+            if not(ed or ld):gw[y,x0+x]=1
+foot(a,R*.85);save(a,'floor13');g=np.zeros((H,W,4));g[gm|gw&CK]=np.r_[hx('ffd8f4')[0],1];g[gm|gw,3]*=.55;im(g).save(A+'glow13.png',optimize=True)
+# 14 mournsilk: everything is wrapped
+r=seed(114);R=hx('0b0b12 191a24 262833 363945 494d5a 646976');a=stones(H,W,22,R,.7)[0]
+def web(x,y,L,k,ph,arc=6.283,c1='7c8296',c2='aab0c0'):
+    A_=[ph+arc*i/k for i in range(k+(arc<6))];Lx=[L*r.uniform(.75,1.1) for _ in A_]
+    for t,l in zip(A_,Lx):seg(a,x,y,x+np.cos(t)*l,y+np.sin(t)*l,c1)
+    for q in range(1,6):
+        for i in range(len(A_)-(arc<6)):
+            t0,t1=A_[i],A_[(i+1)%len(A_)];f=q/6.2;p0=(x+np.cos(t0)*Lx[i]*f,y+np.sin(t0)*Lx[i]*f);j=(i+1)%len(A_);p1=(x+np.cos(t1)*Lx[j]*f,y+np.sin(t1)*Lx[j]*f);md=((p0[0]+p1[0])/2*.93+x*.07,(p0[1]+p1[1])/2*.93+y*.07);seg(a,*p0,*md,c2 if q%2 else c1);seg(a,*md,*p1,c2 if q%2 else c1)
+web(62,176,54,11,.2);web(166,316,48,10,.5);web(0,74,72,5,0,1.5);web(W,74,64,5,1.6,1.5);web(40,430,40,9,.1);web(W-2,452,60,5,3.2,1.5)
+for x,y,h in((20,250,26),(196,214,30),(118,96,20),(188,398,28),(22,340,24),(108,400,18)): # someone is in there
+    m=((bx-x)/7.5)**2+((by-y)/(h/2.))**2<1;edge(a,m);a[m]=hx('8c91a3')[0];a[m&(bx<x-1)]=hx('b9bdcb')[0];a[m&(bx<x-3)&(by<y)]=hx('e4e6f0')[0];a[m&((by*2+bx)%7<2)]*=.72;a[m&(bx>x+4)]=hx('5b6072')[0]
+bones(a,6,30,190,90,440);wall(a,R*.8,16,.62)
+for x in range(0,W,11):
+    s_=int(r.integers(8,30))
+    for q in range(12):a[min(59,int(4+s_*(1-((q-5.5)/5.5)**2))),min(W-1,x+q)]=hx('aab0c0')[0]
+save(a,'floor14')
+# 15 leechstone: they are fed
+r=seed(115);R=hx('12050c 240a18 370f24 4c1631 65203f 842f52');a=dirt(R,30);_,D=cells(H,W,42,1.);e=D[...,1]-D[...,0];n=vn(H,W,28,3);v_=(e<1.8+1.8*n)&(n>.36);a[v_]=hx('6e0c38')[0];a[(e<.8)&(n>.36)]=hx('a8285c')[0];pools(a,hx('3a0418 560824 7a0c34'),'ff7aa8',.74,34)
+for _ in range(24):
+    x,y,t=r.uniform(12,W-12),r.uniform(88,H-12),r.uniform(0,6.28);L=int(r.integers(9,17));b=np.zeros((H,W),bool);hd=None
+    for q in range(L):
+        X,Y=x+np.cos(t+np.sin(q*.35)*.6)*q,y+np.sin(t+np.sin(q*.35)*.6)*q;w_=1.6+2.0*np.sin(3.14*(q+1)/(L+1));b|=np.hypot(bx-X,by-Y)<w_;hd=(X,Y)
+    edge(a,b);a[b]=hx('2c1020')[0];u=b&~np.pad(b,((1,0),(0,0)))[:-1];a[u]=hx('8a5470')[0];a[np.roll(u,1,0)&b]=hx('54283f')[0];disc(a,hd[0],hd[1],1.3,'f0508c')
+bones(a,6,20,200,90,440);wall(a,R*.85,18,.7,.6);save(a,'floor15')
+# 16 fallen star: it came through the ceiling
+r=seed(116);R=hx('04050f 0a0e22 111833 192447 24335f 34487e');a=stones(H,W,27,R,.95)[0];cx,cy=118,262;g=np.zeros((H,W,4));d=np.hypot(bx-cx,(by-cy)*1.25)
+for q,k in((66,.72),(50,.55),(34,.42)):a[(d<q+vn(H,W,12)*10)]*=k
+for i in range(17): # scorch
+    t=i*6.283/17+r.uniform(-.1,.1);L=r.uniform(80,170);seg(a,cx+np.cos(t)*30,cy+np.sin(t)*24,cx+np.cos(t)*L,cy+np.sin(t)*L*.8,'2c4cb0');seg(g[...,:3],cx+np.cos(t)*30,cy+np.sin(t)*24,cx+np.cos(t)*L*.7,cy+np.sin(t)*L*.56,'6a9cff')
+g[...,3]=(g[...,:3].sum(-1)>0)*1.
+for q in range(-11,12): # what fell
+    for u,v in((q,0),(0,q),(q//2,q//2),(q//2,-q//2)):
+        c=hx('e8f0ff')[0] if abs(q)<4 else hx('7aa8ff')[0] if abs(q)<8 else hx('3a62d0')[0];a[cy+v,cx+u]=c;g[cy+v,cx+u]=np.r_[1,1,1,1]
+S_=[(int(r.uniform(8,W-8)),int(r.uniform(84,H-8))) for _ in range(64)]
+for i,(x,y) in enumerate(S_):
+    big=i%5==0;c='e8f0ff' if i%3 else '7aa8ff';a[y,x]=hx(c)[0]
+    if big:
+        for q in(1,2):
+            for u,v in((q,0),(-q,0),(0,q),(0,-q)):
+                if 0<=y+v<H and 0<=x+u<W:a[y+v,x+u]=hx('7aa8ff' if q==1 else '34549c')[0];g[y+v,x+u]=np.r_[hx('9cc0ff')[0],1]
+B_=[S_[i] for i in range(0,64,5)]
+for p0,p1 in zip(B_,B_[1:]):
+    if np.hypot(p0[0]-p1[0],p0[1]-p1[1])<150:seg(a,*p0,*p1,'34549c',dash=6)
+wall(a,R*.85,20,.8,.7);save(a,'floor16');im(g).save(A+'glow16.png',optimize=True)
+# 17 widowlight: a candle for each of them
+r=seed(117);R=hx('060d0c 0f1c1a 182a27 233b36 325048 48695e');a=plates(R,36,24,riv=False);n=vn(H,W,30,4);a[n>.66]*=.66;g=np.zeros((H,W,4));Q=sorted([(int(x),int(y)) for x,y in sides(24,14,11)]+[(int(r.uniform(50,170)),int(r.uniform(96,440))) for _ in range(9)],key=lambda p:p[1])
+for x,y in Q:
+    x=min(max(x,3),W-5);h=int(r.integers(5,15));d=np.hypot(bx-x,by-(y-h-3));a[(d<13)&CK]=a[(d<13)&CK]*.6+hx('2c8a66')[0]*.4;a[d<7]=a[d<7]*.65+hx('3fae80')[0]*.35
+    m=((bx-x)/5.)**2+((by-y)/2.2)**2<1;edge(a,m);a[m]=hx('b8b496')[0];b=np.zeros((H,W),bool);b[max(0,y-h):y+1,x-1:x+2]=1;edge(a,b);a[b]=hx('d9d4b4')[0];a[max(0,y-h):y+1,x+1]=hx('8f8a6c')[0]
+    for q,(w_,c) in enumerate(((0,'eafff2'),(1,'8affc4'),(1,'3fe09a'),(0,'8affc4'))):
+        Y=y-h-1-q
+        if Y>=0:a[Y,x-w_:x+w_+1]=hx(c)[0];g[Y,x-w_:x+w_+1]=np.r_[hx('d8ffe8')[0],1]
+bones(a,6,40,180,90,440);wall(a,R*.85,17,.6);save(a,'floor17');im(g).save(A+'glow17.png',optimize=True)
+# 18 crownfire: a throne room that never went out
+r=seed(118);R=hx('0c0806 1c120c 2a1b12 3a2617 4e341e 6a4a2a');a=plates(R,40,40,riv=False);lv=cracks(a,64,hx('5a2204 c4660c ffc01e fff8c0'),'5a2c08',1.05)
+def crown(x,y):
+    rows=["d...d...d","dd.ddd.dd","ddddddddd","crccrccrc","ccccccccc"];b=np.zeros((H,W),bool)
+    for j,q in enumerate(rows):
+        for i,c in enumerate(q):
+            if c!='.':b[y+j,x+i]=1
+    edge(a,b)
+    for j,q in enumerate(rows):
+        for i,c in enumerate(q):
+            if c!='.':a[y+j,x+i]=hx({'d':'ffe070','c':'c88a20','r':'c02a1a'}[c])[0]
+for x,y in((30,130),(160,100),(96,214),(180,268),(24,306),(140,366),(60,420),(188,434)):crown(x,y)
+for _ in range(40):
+    x,y=r.integers(4,W-6),r.integers(80,H-6);b=np.zeros((H,W),bool);b[y:y+2,x:x+3]=1;edge(a,b);a[y,x:x+3]=hx('ffe070')[0];a[y+1,x:x+3]=hx('9c6a18')[0]
+skulls(a,[(66,120),(20,220),(150,310),(100,440)],[.75,.62,.42],'ffc01e');bones(a,8,10,200,90,440,BONE*[.8,.7,.55]);wall(a,R*.85,19,.6,.1);a[24:27]=hx('c4660c')[0];a[24]=hx('ffe070')[0];foot(a,R*.85);save(a,'floor18');glow(lv,'fff8c0','glow18',2)
+# 19 nullstone: what is left of the floor
+r=seed(119);R=hx('08070e 1e1d2a 302f40 45445a 605f7a 8f8eac');id_,D=cells(H,W,40,.95);e=D[...,1]-D[...,0];drop=r.random(id_.max()+1)[id_]<.13;v_=(e<7+4*vn(H,W,16))|drop;a=np.zeros((H,W,3))+hx('030208')[0];n=vn(H,W,10,3);i=np.clip(2+(n>.6)-(n<.34),1,4);s_=~v_;a[s_]=R[i][s_]
+up=s_&np.pad(v_,((1,0),(0,0)))[:-1];lf=s_&np.pad(v_,((0,0),(1,0)))[:,:-1];a[lf]=R[4];a[up]=hx('f4f2ff')[0];a[np.roll(up,1,0)&s_]=R[5]
+for q in range(1,7): # the broken edge below each slab
+    m=v_&np.roll(s_,q,0)&~np.roll(up,0,0);m[:q]=0;a[m&(np.roll(s_,1,0)|(vn(H,W,5)>q*.13))]=R[1]*(1-q*.11)
+st=v_&(r.random((H,W))<.012);a[st]=hx('8c88b4')[0];g=np.zeros((H,W,4));g[up&(vn(H,W,20)>.5)]=np.r_[hx('ffffff')[0],1];g[st]=np.r_[hx('ffffff')[0],1];g[:74]=0
+bones(a,7,20,200,90,440,BONE*[.85,.85,1.]);a[:54]=hx('030208')[0]
+for y in range(-4,50,9):
+    for x in range(-6+(y//9%2)*6,W,12):
+        if r.random()<.86:stamp(a,SK,x,y,skpal(BONE*[.30,.30,.42],hx('f4f2ff')[0] if r.random()<.14 else K_))
+foot(a,R*.7);save(a,'floor19');im(g).save(A+'glow19.png',optimize=True)

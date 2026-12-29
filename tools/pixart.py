@@ -12,9 +12,9 @@ def rockf(k,c):
     a=node(k,c)
     if k==2:stamp(a,SK,10,2,skpal(ramp(c),OUT*1.2))
     return a
-N=[rockf(k,c) for c,k in T['o']];G=[rockf(k,[1,.70,.16]) for c,k in T['o']];W_=[np.dstack([np.ones(a.shape[:2]+(3,)),a[...,3]]) for a in N];sheet(N+G+W_,'nodes',32,32,12)
+N=[rockf(k,c) for c,k in T['o']];G=[rockf(k,[1,.70,.16]) for c,k in T['o']];W_=[np.dstack([np.ones(a.shape[:2]+(3,)),a[...,3]]) for a in N];sheet(N+G+W_,'nodes',32,32,len(N))
 # ---- familiars, 38 x 34: four wing beats by four masks
-M=[(BONE,hx('ffb347')[0]),(hx('3a1014 5e161a 8c2320 de6a2c f29b3c'),hx('fff2b0')[0]),(hx('40270f 6b4418 9c6a22 cf9c35 fbd06a'),hx('e6ece6')[0]),(hx('1d2b24 30483a 4c6f52 7a9c68 b7d28a'),hx('d6ff7a')[0])];F=[]
+M=[(BONE,hx('ffb347')[0]),(hx('3a1014 5e161a 8c2320 de6a2c f29b3c'),hx('fff2b0')[0]),(hx('40270f 6b4418 9c6a22 cf9c35 fbd06a'),hx('e6ece6')[0]),(hx('1d2b24 30483a 4c6f52 7a9c68 b7d28a'),hx('d6ff7a')[0]),(hx('14141e 23253a 343850 4c5270 707896'),hx('ff4a3a')[0])];F=[]
 for R,e in M:
     for i in range(4):
         a,_=sprite(f'fam{i}',36);b=np.zeros((34,38,4));h=a.shape[0];cy=np.array([15,17,15,15])[i];put(b,a,0,0 if h<=34 else 0);b=b[:34];ys=np.where(b[...,3]>.5)[0];stamp(b,SK,12,12,skpal(R,e))
@@ -84,7 +84,7 @@ mini()
 O=[rockf(k,c) for c,k in T['o']];I=[]
 for c,k in T['o']:
     C_,N_,A_=small('ingot',30);C_,N_,A_=pad(C_),pad(N_),np.pad(A_,1);m=A_>.45;s,_=shade(N_);i=tidy(np.clip(np.floor(s*5.6-.5),0,4).astype(int),m);q,m=outline(ramp(c)[i],m);I.append(rgba(q,m))
-sheet(O+I,'ores',32,32,12)
+sheet(O+I,'ores',32,32,len(O))
 def glass(n,c,w=30):
     C_,N_,A_=small(n,w);C_,N_,A_=pad(C_),pad(N_),np.pad(A_,1);base,_=sprite(n,w,glow=False);g=N_[...,2]>.4;m=A_>.45;s,_=shade(N_);i=np.clip(np.floor(s*5.8-.6),0,4).astype(int);a=base.copy();q=ramp(c)[i];a[...,:3]=np.where((g&m)[...,None],q,a[...,:3]);return a
 def chest(R,I,sk):
@@ -110,7 +110,22 @@ ic+=[art(sig,SG),art(shd,SG)]
 OG_={'k':'0e080c','a':'4a2c12','b':'8a5a1e','c':'c98d34','d':'f0be5a','e':'fff2b0','p':'d9bb93','q':'b89272','w':'f3e3bd','r':'8c2320','s':'de4a2c','t':'5e161a','i':'725245'}
 mrk=["......dddddd......","....ddccccccdd....","...dccccccccccb...","..dcccaaaaaacccb..",".dcccaeeeeeeacccb.",".dccaeeeeeeeeaccb.","dcccaeeeeeeeeacccb","dcccaeaaeeaaeacccb","dcccaeaaeeaaeacccb","dcccaeeeaaeeeacccb","dccccaeeeeeeaccccb",".dcccaeaeaeaacccb.",".dccccaeaeaeacccb.","..dccccaaaaacccb..","...bcccccccccbb...","....bbbccccbbb....","......aaaaaa......"]
 oth=["..qqqqqqqqqqqqq...",".qwwwwwwwwwwwwwq..",".qwpppppppppppqq..","..qqwwwwwwwwwpq...","...qwwiiiiiiwpq...","...qwwwwwwwwwpq...","...qwwiiiiwwwpq...","...qwwwwwwwwwpq...","...qwwiiiiiiwpq...","...qwwwwwwwwwpq...","...qwwiiiwrrrpq...","...qwwwwwrsssrq...","...qwwwwwrsesrq...","..qqqqqqqrsssrqq..",".qwwwwwwwwrrrwwwq.",".qpppppppptpptppq.","..qqqqqqqqtqqtqq.."]
-ic+=[art(mrk,OG_),art(oth,OG_)];sheet(ic,'small',32,32,24)
+ic+=[art(mrk,OG_),art(oth,OG_)];
+def new_():a=np.zeros((32,32,4));return a
+yy,xx=np.mgrid[0:32,0:32]+.5
+def dot(a,x,y,r,c):a[np.hypot(xx-x,yy-y)<r]=np.r_[hx(c)[0],1]
+def line(a,x0,y0,x1,y1,w,c):
+    dx,dy=x1-x0,y1-y0;t=np.clip(((xx-x0)*dx+(yy-y0)*dy)/(dx*dx+dy*dy+1e-6),0,1);a[np.hypot(xx-x0-t*dx,yy-y0-t*dy)<w/2]=np.r_[hx(c)[0],1]
+def fin(a):q,m=outline(a[...,:3],a[...,3]>.5);return rgba(q,m)
+def worm(a,P,w=4.4):
+    for c,o,k in(('7a3a3c',.9,1.),('c4766a',0,.86),('f0b8a0',-.8,.42)):
+        for (x0,y0),(x1,y1) in zip(P,P[1:]):line(a,x0,y0+o,x1,y1+o,w*k,c)
+def worms_():
+    a=new_()
+    for x0,f,h in((7,0,9),(24,2.6,5),(15.5,1.2,3)):
+        P=[(x0+3.2*np.sin(f+t*.75),29-t*(29-h)/7) for t in range(8)];worm(a,P);x,y=P[-1];dot(a,x,y,2.2,'f0b8a0');dot(a,x,y-.3,1.1,'5e161a')
+    return fin(a)
+ic+=[worms_()];sheet(ic,'small',32,32,len(ic))
 # skills: one picture each, in the order of tune.js
 def big(a,k=1.):return a
 stone_=["......bbbbbb......","....bbccccccbb....","...bcccccccccca...","..bcccccccccccca..","..bccccckkccccca..","..bccccckkccccca..","..bccckkkkkkccca..","..bccckkkkkkccca..","..bccccckkccccca..","..bccccckkccccca..","..bccccckkccccca..","..bcccccccccccca..","..bcccccccccccca..","..bccccccccccaca..","..bcccccccccccaa..",".ggbccccccccccagg.","gGGggGggGGggGggGGg",".gGGGgGGGGgGGGgGg."]
@@ -122,6 +137,49 @@ def face(e,R):
 def fm(k):a=F[k*4+1][3:33,3:35];return a
 pk,_=sprite('pk',46,8,gain=2.9);ys,xs=np.where(pk[...,3]>.5);pk=pk[ys.min():ys.min()+32,max(0,xs.min()-1):][:, :32]
 sk_=dict(wake=pk,vein=rt([1,.18,.12]),heat=ing([1,.42,.10]),blast=D_['pot'],deep=D_['tooth'],haste=D_['coin'],store=D_['jar'],arm=D_['nail'],kind=D_['bowl'],auto=D_['chain'],hoard=D_['reliq'],full=D_['candle'],blood=D_['ruby'],ruinous=face('de4a2c',BONE),crowd=O_(0),flock=fm(0),loose=D_['casket'],gilt=rockf(0,[1,.70,.16]),awake=fm(2),ruin=D_['idol'],hallow=rt([.55,.9,1]),mouth=fm(3),rot=mini()[:33],shallow=art(stone_,{'a':'3f4559','b':'b7c2c9','c':'8490a3','k':'2a2c3d','g':'30483a','G':'4c6f52'}),twin=D_['echo'])
+
+def outline_(b):return b
+def tally_():
+    a=np.array(sprite('warden',23)[0]);b=new_();h,w=a.shape[:2];h=min(h,32);b[32-h:,(32-w)//2:(32-w)//2+w]=a[:h];m=b[...,3]>.5;b[...,:3][m]=np.clip(b[...,:3][m]*1.15+np.array([.10,.03,.05]),0,1);return outline_(b)
+def salt_():
+    a=new_();dot(a,15,20,9.6,'8a7458');dot(a,13.5,19,8,'b89c74');dot(a,12,17.5,4.5,'d9c29a');line(a,10,10.5,20,10.5,3,'5e161a');line(a,9,6.5,21,6.5,3,'b89c74')
+    for x,y in((12,5),(16,3.5),(19,5),(26,27),(23,29),(28,30),(25,24),(29,26)):dot(a,x,y,1.6,'f4f2ff')
+    return fin(a)
+def smoke_():
+    a=new_();line(a,16,2,16,8,1.4,'8490a3')
+    for x,y,r,c in((16,25,5.5,'6b4418'),(15,24,4.2,'cf9c35'),(14,23,1.8,'fff2b0')):dot(a,x,y,r,c)
+    line(a,10,21,22,21,2,'fbd06a')
+    for f,c,w in((0,'4b2760',5.2),(0,'744394',3.6),(0,'c79af0',1.5)):
+        for x0,ph in((11,0),(20,2.4)):
+            P=[(x0+2.6*np.sin(ph+t*.9),19-t*2.3) for t in range(8)]
+            for (p,q_),(u,v) in zip(P,P[1:]):line(a,p,q_,u,v,w*(1-.05*q_/19),c)
+    return fin(a)
+def second_():
+    a=new_();q=pk;b=np.zeros((32,32,4));h,w=min(32,q.shape[0]),min(32,q.shape[1]);b[:h,:w]=q[:h,:w];c=b[:,::-1].copy();c[...,:3]*=[.55,.5,.75];m=c[...,3]>.5;a[m]=c[m];m=b[...,3]>.5;a[m]=b[m];return a
+def pit_():
+    a=new_();e=lambda x,y,rx,ry,c:a.__setitem__(np.hypot((xx-x)/rx,(yy-y)/ry)<1,np.r_[hx(c)[0],1]);e(16,18,14.5,11,'5b5152');e(16,17.3,14,10,'8e7e70');e(16,18.5,11.5,8,'2a232b');e(16,20,10,6.4,'08050a')
+    for y in range(12,27,4):line(a,13,y,19,y,1.3,'b87a4a')
+    line(a,12.5,8,12.5,26,1.6,'9c6a22');line(a,19.5,8,19.5,26,1.6,'6b4418');return fin(a)
+def murder_():
+    a=new_();f=F[1];ys,xs=np.where(f[...,3]>.5);f=f[ys.min():ys.max()+1,xs.min():xs.max()+1];s=np.asarray(im(f).resize((21,round(21*f.shape[0]/f.shape[1])),0)).astype('f4')/255
+    for x,y,k in((0,1,.85),(11,7,.95),(2,15,1.1)):t=s.copy();t[...,:3]*=k;put(a,t,x,y)
+    return a
+sk_.update(grudge=tally_(),salt=salt_(),linger=smoke_(),second=second_(),pit=pit_(),murder=murder_())
+# ---- keepers, 112 x 120: the two old figures, dyed in the colour of the ore they stand in
+KW,KH=112,120;KP=[]
+for i in range(12,20):
+    c,sh=T['o'][i];k=i-12;big=100 if k==7 else 92;s,_=sprite(('gaoler','warden')[k%2],big);R=ramp(c);a=np.zeros((KH,KW,4));l=s[...,:3]@np.array([.3,.55,.15]);m=s[...,3]>.5;o=m&(s[...,:3].sum(-1)>.16);q=np.clip(l/.72*4.2,0,3.99)
+    j=np.floor(q).astype(int);d=R[j]*.62+R[np.minimum(j+1,4)]*(q-j)[...,None]*.2;red=(s[...,0]>s[...,1]*1.9)&(s[...,0]>(.3 if k%2==0 else .16))&(np.arange(s.shape[0])<s.shape[0]*.56)[:,None];mixk=.78 if k==7 else .56;s[...,:3][o]=(s[...,:3]*(1-mixk)+d*mixk)[o];s[...,:3]=np.where((red&o)[...,None],R[4]*.6+.4*np.array([1,1,1]),s[...,:3]);h,w=s.shape[:2]
+    if h>KH-4:s=s[:KH-4];h=KH-4
+    for x,y,z in((2,20,40),(70,16,40)):b=node(sh,c,z);put(a,b,x,KH-b.shape[0]-y+8)
+    put(a,s,(KW-w)//2,KH-h-2)
+    for x,z in((-3,38),(76,38),(20,34),(56,36)):b=node((sh+(x>0))%3 if sh==2 else sh,c,z);put(a,b,x,KH-b.shape[0])
+    if k%2==0: # the caged head looks out
+        ex=(KW-w)//2+round(w*.49);ey=KH-h-2+round(h*.20)
+        for dx in(-5,-4,3,4):
+            for dy in(0,1):a[ey+dy,ex+dx]=np.r_[(R[4] if k<6 else hx('fff2b0')[0]),1]
+    KP.append(a)
+sheet(KP,'keepers',KW,KH,8)
 ks=json.loads(subprocess.check_output(['node','-e','console.log(JSON.stringify(Object.keys(require("./tune.js").skills.tree)))']));cn=lambda a:np.pad(a,((0,max(0,(32-a.shape[0])//2)),(0,0),(0,0)));sheet([cn(sk_[k]) for k in ks],'skill',32,32,len(ks))
 # ---- floors, 220 x 470. the top 60 rows are wall
 H,W=470,220

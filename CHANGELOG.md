@@ -1,5 +1,14 @@
 # What changed
 
+## The deep, December 28, 2026
+- Floors 37 to 60, eight new ores, each with its own floor
+- Keepers: every third floor of the deep ends with one. It strikes where the finger is. Slide out of the red ring or go numb for two seconds. With no finger down it knocks familiars out of the air
+- The first win over each keeper pays rubies, two reliquaries and a casket, and lets most heirlooms go four levels higher
+- New: Rite of Worms (obelisk 12), Hangman's Mask (14), six skills (13 to 20), six oaths
+- Whet the Pick goes to 240, and past level 99 each ore carries twelve levels instead of nine
+- Fixed: going up a floor and back down filled most of that floor's progress for free
+- Banners wait for each other
+
 ## Temper All, December 28, 2026
 - One button buys every Temper level you can pay for, a level each from the top, pick first
 

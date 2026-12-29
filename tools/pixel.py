@@ -37,7 +37,9 @@ def sprite(n,w,ang=0,gain=2.3,crop=None,th=.45,glow=True):
     C,N,A=small(n,w,ang,crop);C=.4*C+.6*np.stack([gaussian_filter(C[...,i]*A,2.2)/np.maximum(gaussian_filter(A,2.2),.05) for i in range(3)],-1);C,N,A=pad(C),pad(N),np.pad(A,1);m=A>th;s,nz=shade(N);k=np.floor(s*5.2)/5;v=C*(.22+1.05*k[...,None])*gain+(k>.95)[...,None]*.05;v=v**.80;e=N[...,2:3]
     if glow:v=np.where(e>.4,np.clip(C*1.35,0,1)**.8,v)
     q=near(np.clip(v,0,1),PAL);ix=(q*[255,255,255]).astype(int);code=ix[...,0]*65536+ix[...,1]*256+ix[...,2];t=tidy(tidy(code,m),m);q=np.stack([t>>16,(t>>8)&255,t&255],-1)/255.;q,m=outline(q,m);return rgba(q,m),e[...,0]
+NULL=hx('0e0c16 1c1a2a 2e2b44 8c88b4 f4f2ff')
 def ramp(c,g=0): # five steps, cold shadows, warm lights
+    if abs(c[0]-.80)+abs(c[1]-.78)+abs(c[2]-.94)<.01:return NULL # nullstone: black, with a hard white edge
     c=np.array(c,'f4');c=c/c.max();r=[]
     for k,(v,wm) in enumerate(((.20,-.5),(.40,-.25),(.66,0),(.92,.12),(1.0,.55))):
         x=c*v if wm<=0 else c*v+(1-c*v)*wm;x=x+(np.array([.05,.02,.12])*-wm if wm<0 else 0);r.append(x)
