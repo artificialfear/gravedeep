@@ -1,5 +1,9 @@
 # What changed
 
+## The obelisk screen, December 30, 2026
+- One solid card: how close you are, what you need, what you win
+- A badge says whether you have beaten this one before
+
 ## Tabs that slid off the screen, December 30, 2026
 - The game measures the screen several ways, keeps the smallest and checks again every second
 - Settings has a button that raises the bottom by hand
