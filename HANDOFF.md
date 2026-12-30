@@ -31,3 +31,8 @@ Not built: contracts, cards, pets, veins and statues, stargazing, archaeology, f
 - Keepers live in core.js (`keeperOf`, `barred`, `keeping`) and are one rock with `boss` set. Numbers and names are `T.keeper`. `s.kmax` is the best keeper ever beaten (kept forever), `s.bot` is floor 60's keeper beaten this life.
 - Rock health past ore 11 is multiplied by `rock.deep` per ore. It decides the pacing: at 1.3 a steady player reaches floor 60 in about 70 hours, at 1.6 they stall at 57. Only `keeper.lifts` heirlooms get higher limits, because Cobbler's Awl, Cracked Bell and Bellows Lung break past their caps.
 - Sheets now: ores and nodes 20 across, small 25, skill 31, fam 5 rows, keepers 8 (112 x 120, from the gaoler and warden passes). style.css sizes must match. Floors 12 to 19 are at the end of tools/pixfloors.py.
+
+## Things that turn up
+- `sackman`, `sackHit`, `shrines` in core.js; numbers in `T.sack` and `T.shrine`. Both live on `w` (never saved) and only start while `hand` is set. The blessing is `s.shr` and is read through `shr(s, k)`; `away()` clears it first.
+- Keeper attacks: `T.keeper.moves` per keeper, built by `blow()`, judged by `struck(aim, point)`. A test proves each one leaves a safe place close by. Add a new kind in `blow`, `struck`, `warning` (main.js) and the hints list.
+- Weather is the `WX` table in main.js. small.png is 27 across.

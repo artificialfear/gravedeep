@@ -125,7 +125,49 @@ def worms_():
     for x0,f,h in((7,0,9),(24,2.6,5),(15.5,1.2,3)):
         P=[(x0+3.2*np.sin(f+t*.75),29-t*(29-h)/7) for t in range(8)];worm(a,P);x,y=P[-1];dot(a,x,y,2.2,'f0b8a0');dot(a,x,y-.3,1.1,'5e161a')
     return fin(a)
-ic+=[worms_()];sheet(ic,'small',32,32,len(ic))
+# the thief, and the thing he prays at
+def canvas(w,h):
+    a=np.zeros((h,w,4));Y,X=np.mgrid[0:h,0:w]+.5
+    def ell(x,y,rx,ry,c,cut=None):
+        m=((X-x)/rx)**2+((Y-y)/ry)**2<1
+        if cut is not None:m&=cut(X,Y)
+        a[m]=np.r_[hx(c)[0],1]
+    def bar(x0,y0,x1,y1,w_,c):
+        dx,dy=x1-x0,y1-y0;t=np.clip(((X-x0)*dx+(Y-y0)*dy)/(dx*dx+dy*dy+1e-6),0,1);a[np.hypot(X-x0-t*dx,Y-y0-t*dy)<w_/2]=np.r_[hx(c)[0],1]
+    return a,ell,bar
+def sackman(f):
+    a,ell,bar=canvas(44,40);b=[0,-1,0,-1][f];l=[(-5,4),(0,1),(5,-4),(1,0)][f]
+    for dx,c in((l[1],'2a1c20'),(l[0],'4a3432')):bar(27,27+b,27+dx,36,2.8,c);bar(27+dx,36,30+dx,36.4,2.4,c)
+    ell(14.5,18+b,12.6,12.4,'5a3d20');ell(13.8,17+b,11.4,11,'8a6234');ell(12.4,15+b,8.6,8,'b0854a');ell(10.6,12.6+b,4.4,3.8,'d0a868')
+    bar(8,24+b,18,27+b,1.2,'5a3d20');bar(17,10+b,20,16+b,1.2,'6e4c28')
+    for x,y in((5,5+b),(9,3+b),(13,4+b),(17,6+b)):ell(x+2,y+1,2.1,1.9,'c88a20');ell(x+1.6,y+.6,1.1,.9,'ffe070')
+    bar(6,8+b,21,7.5+b,2,'5e161a')
+    ell(27,24+b,6,7.4,'3a1a28');ell(26,23+b,4.4,5.8,'5a283c');bar(22,18+b,30,15+b,3,'6b4a3c') # the arm over the shoulder
+    ell(31,16+b,6.6,6.8,'3a1a28');ell(30,14.6+b,5,5,'5a283c');ell(28.6,12.6+b,2.4,2,'7c3a52');ell(33.4,17.4+b,4,4.4,'0e080c');bar(35,20+b,38.5,21+b,1.8,'9a7a5a')
+    for x in(32.6,36):ell(x,16.6+b,1.15,1.35,'ffd24a')
+    q,m=outline(a[...,:3],a[...,3]>.5);return rgba(q,m)
+sheet([sackman(f) for f in range(4)],'sack',44,40,4)
+def shrine_():
+    a,ell,bar=canvas(40,48)
+    for y,h_,w_,c,l in((41,5,17,'463b41','8e7e70'),(36,5,14,'554a4e','a39383')):
+        a[y-1:y+h_-1,20-w_:20+w_]=np.r_[hx(c)[0],1];a[y-1,20-w_:20+w_]=np.r_[hx(l)[0],1];a[y+h_-3:y+h_-1,20-w_:20+w_]*=[.72,.72,.72,1]
+    a[16:35,13:27]=np.r_[hx('675a58')[0],1];a[16:35,13:16]=np.r_[hx('9a8b7c')[0],1];a[16:35,24:27]=np.r_[hx('3a3036')[0],1]
+    a[12:17,9:31]=np.r_[hx('8e7e70')[0],1];a[12,9:31]=np.r_[hx('c4b49c')[0],1];a[15:17,9:31]=np.r_[hx('554a4e')[0],1];ell(20,11.5,8.6,2.6,'2a232b')
+    k=SKm;
+    for j,r_ in enumerate(k):
+        for i,c in enumerate(r_):
+            if c!='.':a[20+j,15+i]=np.r_[hx({'o':'d8c8a4','d':'9a876a','x':'0e080c'}[c])[0],1]
+    for x,y in((14,30),(25,22),(12,38),(29,42)):a[y:y+2,x]=np.r_[hx('2a232b')[0],1]
+    q,m=outline(a[...,:3],a[...,3]>.5);return rgba(q,m)
+SKm=['..oooooo..','.oooooooo.','.oxxooxxo.','.oxxooxxo.','.ddoxxodd.','..dooood..','..xoxxox..','...dooo...']
+SH=shrine_();sheet([SH],'shrine',40,48,1)
+def fit(a,z=32):
+    ys,xs=np.where(a[...,3]>.5);a=a[ys.min():ys.max()+1,xs.min():xs.max()+1];h,w=a.shape[:2];k=min(1,z/max(h,w));q=np.asarray(im(a).resize((max(1,round(w*k)),max(1,round(h*k))),0)).astype('f4')/255;o=np.zeros((z,z,4));y=(z-q.shape[0])//2;x=(z-q.shape[1])//2;o[y:y+q.shape[0],x:x+q.shape[1]]=q;return o
+def flame_():
+    a,ell,bar=canvas(32,32);ell(16,24,8,3.4,'463b41');ell(16,23,6.6,2.2,'8e7e70')
+    for r,c in((7.5,'8fa0b8'),(5.4,'cfdcec'),(3,'ffffff')):ell(16,17,r*.86,r,c);bar(16,17,17,17-r*1.7,r*.7,c)
+    return fin(a)
+ic+=[worms_(),flame_(),fit(sackman(0))];sheet(ic,'small',32,32,len(ic))
 # skills: one picture each, in the order of tune.js
 def big(a,k=1.):return a
 stone_=["......bbbbbb......","....bbccccccbb....","...bcccccccccca...","..bcccccccccccca..","..bccccckkccccca..","..bccccckkccccca..","..bccckkkkkkccca..","..bccckkkkkkccca..","..bccccckkccccca..","..bccccckkccccca..","..bccccckkccccca..","..bcccccccccccca..","..bcccccccccccca..","..bccccccccccaca..","..bcccccccccccaa..",".ggbccccccccccagg.","gGGggGggGGggGggGGg",".gGGGgGGGGgGGGgGg."]

@@ -14,7 +14,15 @@ const TUNE = {
   depth: { max: 60, clears: d => 4 + 2 * Math.min(d, 36) + Math.max(0, d - 36), nodes: 9, next: .4 },
   // below floor `from`, every third floor ends with a keeper. it strikes where the hand is: `wait` between, `warn` to get clear, `numb` if you don't
   keeper: { from: 36, hp: 25, wait: 4, warn: 1.3, r: .42, numb: 2.2, down: 2.5, ore: 30, lifts: ['hand', 'tongue', 'book', 'ash', 'crown', 'hood', 'purse', 'glass'], heir: 4, rubies: k => 60 + 30 * k, again: k => 6 + 3 * k,
+    // how each one fights. ring: get out. trio: three, one after another. safe: get in. half: cross over. stars: five at once. a clean dodge leaves it open
+    moves: [['ring'], ['trio'], ['safe'], ['ring', 'leech'], ['stars'], ['half'], ['ring', 'half', 'trio'], ['safe', 'stars', 'half', 'trio']], openFor: 2.5, openX: 1.5, leech: .06,
+    hints: ['Slide out of the red ring before it fills. Slip a blow and the keeper is wide open.', 'It strikes three times in a row. Keep moving.', 'The whole floor turns red but for one ring. Get inside it.', 'If it catches you, it drinks, and it heals.', 'Five stars fall at once. Find the gap.', 'It burns half the room. Cross to the other side.', 'It knows more than one trick.', 'It taught all the others.'],
     names: ['The Drowned Sexton', 'The Choirmaster', 'The Veiled Mother', 'The Leech Bishop', 'The Stargazer', 'The Last Widow', 'The Burned King', 'The One Who Dug First'] },
+  // what turns up while a finger is on the rocks: a thief with a sack, and shrines
+  sack: { from: 4, wait: [150, 330], stay: 15, speed: .95, secs: 3.6, coin: 40, ore: 12, rubies: d => 2 + Math.floor(d / 15), cask: .25, reli: .03, shard: .10 },
+  shrine: { from: 7, wait: [110, 260], stay: 30, secs: 45, list: {
+    whet: { name: 'Shrine of the Whetstone', text: 'Twice the pick damage.', x: 2, tint: [1, .36, .20] }, heart: { name: 'Shrine of the Racing Heart', text: 'Swing half again as fast.', x: 1.5, tint: [1, .80, .25] },
+    hand: { name: 'Shrine of the Open Hand', text: 'Three times the ore.', x: 3, tint: [.35, 1, .50] }, voice: { name: 'Shrine of Old Voices', text: 'Three times the experience.', x: 3, tint: [.72, .45, 1] }, wing: { name: 'Shrine of the Murder', text: 'Familiars strike twice as fast.', x: 2, tint: [.35, .75, 1] } } },
   rock: { hp: 6, hpGrow: 1.95, from: 11, deep: 1.3, coin: 2, coinGrow: 1.30, xp: 3, xpGrow: 1.27, smelt: i => 5 + i },
   pick: { perSec: 3, reach: .27, crit: .03, critX: 2.5 },
   level: { need: 90, grow: 1.215, cap: 30, perObelisk: 5, each: .02, ten: 10 }, // each: pick damage a level. every tenth level: a casket, and the first time ever, rubies and a reliquary,
@@ -129,6 +137,8 @@ const TUNE = {
       ['keep', 'Who Goes There', 'Beat a keeper.', 'kept', 1, 40],
       ['dodge', 'Not There, Not Then', 'Slip 50 keeper blows.', 'dodged', 50, 40],
       ['choir', 'Under the Water', 'Reach floor 48.', 'best', 48, 50],
+      ['sack', 'Give It Back', 'Catch the Sackman 10 times.', 'sacks', 10, 40],
+      ['shrine', 'On Bended Knee', 'Touch 25 shrines.', 'shrines', 25, 40],
       ['keep2', 'The Whole Household', 'Beat 40 keepers.', 'kept', 40, 60],
       ['stones4', 'Nothing Taller Than You', 'Bring down 24 obelisks.', 'ob', 24, 60],
       ['stars', 'Where the Stars Went', 'Reach floor 60.', 'best', 60, 80],

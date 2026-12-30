@@ -1,5 +1,13 @@
 # What changed
 
+## Things that turn up, December 29, 2026
+- The Sackman: a thief who runs across the floor with a sack. Catch him for coin, ore, rubies and sometimes a chest. He only comes while a finger is down
+- Shrines: rest a finger on one for a 45 second blessing. Five kinds
+- Keepers each fight their own way: one ring, three in a row, stand inside the ring, falling stars, half the room, and mixes. A clean dodge leaves the keeper open for half again the damage. The Leech Bishop heals when he catches you
+- Ore flies to the bag, coin to the purse. Rain, embers, snow, threads and shooting stars on some floors
+- The Grave shows what the next level is worth in embers. Two new oaths
+- Numbers no longer run off the edge of the screen
+
 ## Keeper prizes, December 29, 2026
 - Every keeper win shows the full banner, with the ore too, not only the first
 
