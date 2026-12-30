@@ -6,7 +6,7 @@
 html,body{height:100%;background:var(--pit);color:var(--bone);font:400 17px/1.35 Txt,monospace;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
-#stage{position:relative;height:100dvh;max-width:62dvh;margin:auto;overflow:hidden;background:var(--pit)}
+#stage{position:relative;height:var(--h,100dvh);max-width:calc(var(--h,100dvh)*.62);margin:auto;overflow:hidden;background:var(--pit)}
 #gl,#fx,#wall{position:absolute;inset:0;width:100%;height:100%}
 #fx{pointer-events:none}#wall{touch-action:none;cursor:crosshair}#wall:focus-visible{outline-offset:-4px}
 #hud{position:absolute;inset:0 0 auto;padding:calc(var(--t) + 9px) 12px 20px;background:linear-gradient(#050302e8,#050302a8 62%,#05030200);pointer-events:none;text-shadow:0 1px 3px #000}#hud button{pointer-events:auto}
@@ -237,3 +237,4 @@ i.fly{display:block;width:76px;height:68px;background:url(art/fam.png?v=e25909c1
 #lvup .haul .ore,#lvup .haul .oi{margin:-6px auto -4px}
 #buffs{flex-wrap:wrap;row-gap:6px}@media(max-width:400px){#buffs{gap:3px}#buffs div{padding:0 5px 0 0}#buffs .sm{width:24px}}
 #buffs:has(>:nth-child(5)){gap:2px;padding-right:50px;padding-left:44px}#buffs:has(>:nth-child(5)) div{font-size:16px;padding:0 4px 0 0}#buffs:has(>:nth-child(5)) .sm{width:20px}
+#lift small{display:block;font-size:17px;color:#fbd06a}

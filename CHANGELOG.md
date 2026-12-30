@@ -1,5 +1,9 @@
 # What changed
 
+## Tabs that slid off the screen, December 30, 2026
+- The game measures the screen several ways, keeps the smallest and checks again every second
+- Settings has a button that raises the bottom by hand
+
 ## Things that turn up, December 29, 2026
 - The Sackman: a thief who runs across the floor with a sack. Catch him for coin, ore, rubies and sometimes a chest. He only comes while a finger is down
 - Shrines: rest a finger on one for a 45 second blessing. Five kinds
