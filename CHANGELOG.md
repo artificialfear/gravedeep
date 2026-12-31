@@ -1,5 +1,8 @@
 # What changed
 
+## Plain numbers, December 31, 2026
+- Bonuses that said "half again" now say 50%. A few other vague ones give the number too
+
 ## Overnight, December 31, 2026
 - Familiars follow your finger: they hunt the rocks inside your ring first and hit them 60% harder. Marked rocks get corner brackets. Keepers are not affected
 - What helps? on the obelisk screen lists what you can afford right now that would hit it harder, best first. Tap one to go there

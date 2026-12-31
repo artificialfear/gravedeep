@@ -21,7 +21,7 @@ const TUNE = {
   // what turns up while a finger is on the rocks: a thief with a sack, and shrines
   sack: { from: 4, wait: [150, 330], stay: 15, speed: .95, secs: 3.6, coin: 40, ore: 12, rubies: d => 2 + Math.floor(d / 15), cask: .25, reli: .03, shard: .10 },
   shrine: { from: 7, wait: [110, 260], stay: 30, secs: 45, list: {
-    whet: { name: 'Shrine of the Whetstone', text: 'Twice the pick damage.', x: 2, tint: [1, .36, .20] }, heart: { name: 'Shrine of the Racing Heart', text: 'Swing half again as fast.', x: 1.5, tint: [1, .80, .25] },
+    whet: { name: 'Shrine of the Whetstone', text: 'Twice the pick damage.', x: 2, tint: [1, .36, .20] }, heart: { name: 'Shrine of the Racing Heart', text: 'Swing 50% faster.', x: 1.5, tint: [1, .80, .25] },
     hand: { name: 'Shrine of the Open Hand', text: 'Three times the ore.', x: 3, tint: [.35, 1, .50] }, voice: { name: 'Shrine of Old Voices', text: 'Three times the experience.', x: 3, tint: [.72, .45, 1] }, wing: { name: 'Shrine of the Murder', text: 'Familiars strike twice as fast.', x: 2, tint: [.35, .75, 1] } } },
   rock: { hp: 6, hpGrow: 1.95, from: 11, deep: 1.3, coin: 2, coinGrow: 1.30, xp: 3, xpGrow: 1.27, smelt: i => 5 + i },
   pick: { perSec: 3, reach: .27, crit: .03, critX: 2.5 },
@@ -170,7 +170,7 @@ const TUNE = {
       hoard: { name: 'Weight of the Dead', at: [0, 4], cost: 3, up: ['arm'], text: '0.5% more pick damage for every relic you hold.' },
       full: { name: 'Never Empty', at: [1, 4], cost: 4, up: ['kind'], text: 'The bowl fills a minute sooner and can wait with one more.' },
       blood: { name: 'Blood Price', at: [2, 4], cost: 5, up: ['auto'], text: 'Every fire has a 5% chance to leave a ruby.' },
-      ruinous: { name: 'Cut to the Bone', at: [0, 5], cost: 5, up: ['hoard', 'full'], text: '20% of savage strikes hit three times as hard again.' },
+      ruinous: { name: 'Cut to the Bone', at: [0, 5], cost: 5, up: ['hoard', 'full'], text: '20% of savage strikes triple once more, to 9 times a true strike.' },
       crowd: { name: 'Crowded Floors', at: [1, 5], cost: 8, up: ['full'], text: 'Two more rocks on every floor. Ingots take 10% less ore.' },
       flock: { name: 'Hungry Flock', at: [2, 5], cost: 5, up: ['blood', 'full'], text: 'Familiars do 50% more damage and strike 20% more often.' },
       loose: { name: 'Loose Earth', at: [0, 6], cost: 12, up: ['ruinous'], text: 'Every heirloom and forge upgrade can go 3 levels higher.' },
@@ -183,7 +183,7 @@ const TUNE = {
       shallow: { name: 'A Shallow Grave', at: [1, 8], cost: 18, ob: 10, up: ['hallow'], text: 'After you are buried, you start on floor 4 with the pick already whetted 9 times.' },
       twin: { name: 'Twin Rites', at: [2, 8], cost: 14, ob: 10, up: ['mouth'], text: '15% of rites cost nothing.' },
       grudge: { name: 'Old Grudges', at: [0, 9], cost: 16, ob: 13, up: ['rot'], text: '10% more pick damage for every keeper you have ever beaten.' },
-      salt: { name: 'Salt the Wound', at: [1, 9], cost: 16, ob: 13, up: ['shallow'], text: 'Keepers take 50% more damage, and their blows numb you half as long.' },
+      salt: { name: 'Salt the Wound', at: [1, 9], cost: 16, ob: 13, up: ['shallow'], text: 'Keepers take 50% more damage, and their blows numb you for 50% less time.' },
       linger: { name: 'Lingering Smoke', at: [2, 9], cost: 16, ob: 14, up: ['twin'], text: 'Plenty and Memory last for the next floor too.' },
       second: { name: 'The Second Hand', at: [0, 10], cost: 22, ob: 16, up: ['grudge'], text: 'Every fourth swing strikes twice.' },
       pit: { name: 'The Open Pit', at: [1, 10], cost: 24, ob: 18, up: ['salt'], text: 'After you are buried, you start on floor 13 with the pick already whetted 36 times.' },
