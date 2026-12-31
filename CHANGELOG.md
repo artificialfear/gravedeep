@@ -1,5 +1,12 @@
 # What changed
 
+## Overnight, December 31, 2026
+- Familiars follow your finger: they hunt the rocks inside your ring first and hit them 60% harder. Marked rocks get corner brackets. Keepers are not affected
+- What helps? on the obelisk screen lists what you can afford right now that would hit it harder, best first. Tap one to go there
+- The win screens, the floor picker and the burial box use the same solid card as the obelisk screen. A win shows what it unlocked and how you would do against the next one
+- The floor picker marks keeper floors with a skull
+- Several oaths kept at once make one note. Only one note shows while a tab is open
+
 ## The obelisk screen, December 30, 2026
 - One solid card: how close you are, what you need, what you win
 - A badge says whether you have beaten this one before

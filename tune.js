@@ -56,7 +56,7 @@ const TUNE = {
     jar: { name: 'Soul Jar', wait: 240, cap: 4, dmg: 0, rubies: 240, ob: 5, text: 'Refills three other rites.' },
     worms: { name: 'Rite of Worms', wait: 180, cap: 4, dmg: 0, eat: .6, eatK: .1, rubies: 350, ob: 12, text: 'Eats 60% of the health every rock has left.' },
   },
-  familiar: {
+  familiar: { led: 1.6,
     slots: [{ lv: 5 }, { ob: 2, dust: 60 }, { rubies: 250 }],
     up: { // paid in bone dust
       bite: { name: 'Bite', max: 20, each: .15, base: 4, grow: 1.5, text: '15% more damage.' },

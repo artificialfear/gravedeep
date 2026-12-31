@@ -36,3 +36,8 @@ Not built: contracts, cards, pets, veins and statues, stargazing, archaeology, f
 - `sackman`, `sackHit`, `shrines` in core.js; numbers in `T.sack` and `T.shrine`. Both live on `w` (never saved) and only start while `hand` is set. The blessing is `s.shr` and is read through `shr(s, k)`; `away()` clears it first.
 - Keeper attacks: `T.keeper.moves` per keeper, built by `blow()`, judged by `struck(aim, point)`. A test proves each one leaves a safe place close by. Add a new kind in `blow`, `struck`, `warning` (main.js) and the hints list.
 - Weather is the `WX` table in main.js. small.png is 27 across.
+
+## Overnight, December 31, 2026
+- `T.familiar.led` is the bonus for rocks in the finger's ring. `led` in `step` is the set of those rocks; keepers are left out. Away time has no finger, so it is unchanged
+- `C.advice(s, n)` tries every affordable purchase on a copy of the save and returns the gains against obelisk n. `helps()` in main.js draws it
+- `won()`, `#depth` and `helps()` all use the `.oc` card. Reuse it for any new full-screen question
